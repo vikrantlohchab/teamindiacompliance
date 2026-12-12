@@ -80,6 +80,9 @@ DELHI = {
      "rows": [["Non-matriculates", 19929, 442, 20371, 784], ["Matriculates but not graduates", 21917, 494, 22411, 862], ["Graduates and above", 23836, 520, 24356, 937]]},
   ],
   "checks": [("Unskilled", 18456), ("Semi-skilled", 20371), ("Skilled", 22411), ("Clerical: non-matriculates", 20371), ("Clerical: matriculates", 22411), ("Clerical: graduates and above", 24356)],
+  "earlier": [{"id": "2024-10-01", "label": "1st Oct, 2024", "effective": "1 October 2024",
+               "note": "Rates in force before the 1 April 2025 dearness allowance, as shown in the Delhi Labour Commissioner's order dated 15 April 2025.",
+               "rows": [["Unskilled", 18066], ["Semi-skilled", 19929], ["Skilled", 21917], ["Non-matriculates", 19929], ["Matriculates but not graduates", 21917], ["Graduates and above", 23836]]}],
   "note": "Delhi revises dearness allowance on 1 April and 1 October, based on six-monthly CPI-IW averages. The latest order published on the Delhi Labour Department website when we last checked is the one above. Check labour.delhi.gov.in for any newer order before applying a figure.",
 }
 

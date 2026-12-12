@@ -1655,3 +1655,27 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 .mw-swipe { display: none; font-size: 12px; color: var(--muted); margin: 10px 0 -4px; }
 @media (max-width: 700px) { .mw-swipe { display: block; } }
+
+/* === MINWAGE EXPLORER === */
+.mw-title { font-size: 24px; margin: 0 0 18px; }
+.mw-bar { grid-template-columns: repeat(3, 1fr); max-width: 760px; }
+.mw-bar select:disabled { background: #F3F4F6; color: var(--muted); cursor: not-allowed; }
+.mw-eff { margin: 18px 0 4px; font-size: 15px; } .mw-eff strong { color: var(--navy); }
+.mw-card { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
+.mw-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.mw-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); font-weight: 500; }
+.mw-inline select, .mw-inline input { font: inherit; font-size: 14px; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; background: #fff; }
+.mw-inline input { width: 220px; } .mw-inline select:focus, .mw-inline input:focus { outline: none; border-color: var(--saffron); }
+.mw-card .mw-t { margin: 0; }
+.mw-t th.sortable { padding: 0; background: var(--navy); }
+.mw-t th.sortable button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 12px 14px; color: #fff; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; white-space: nowrap; }
+.mw-t th.sortable.n button { justify-content: flex-end; } .mw-t th.sortable button:hover { background: #12308A; }
+.mw-t th.sortable button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.mw-t th i { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid rgba(255, 255, 255, .35); display: inline-block; }
+.mw-t th i.up { border-top: 0; border-bottom: 5px solid #fff; } .mw-t th i.down { border-top: 5px solid #fff; }
+.mw-t td.n, .mw-t th.n { text-align: right; white-space: nowrap; }
+.mw-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+.mw-pager { display: flex; gap: 4px; }
+.mw-pager button { font: inherit; font-size: 13px; padding: 7px 12px; border: 1px solid var(--border); background: #fff; color: var(--navy); border-radius: 6px; cursor: pointer; }
+.mw-pager button.on { background: var(--navy); color: #fff; border-color: var(--navy); } .mw-pager button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 700px) { .mw-bar { grid-template-columns: 1fr; } .mw-inline input { width: 150px; } .mw-title { font-size: 20px; } }

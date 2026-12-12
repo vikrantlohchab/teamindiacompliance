@@ -150,7 +150,7 @@ data = {"verified": VERIFIED, "daysPerMonth": DAYS,
         "central": {"effective": CENTRAL["effective"], "source": CENTRAL["source"], "notification": CENTRAL["notification"], "groups": CENTRAL["groups"],
                     "areaA": CENTRAL["areaA"], "areaB": CENTRAL["areaB"], "piece": CENTRAL["piece"]},
         "states": {j["slug"]: {"name": j["name"], "effective": j["effective"], "status": j["status"], "source": j["source"], "notification": j["notification"],
-                               "note": j["note"], "tables": j["tables"], "authority": j["authority"], "checks": [{"label": l, "monthly": m} for l, m in j["checks"]]} for j in (DELHI, HARYANA, UP)}}
+                               "note": j["note"], "tables": j["tables"], "authority": j["authority"], "earlier": j.get("earlier", []), "checks": [{"label": l, "monthly": m} for l, m in j["checks"]]} for j in (DELHI, HARYANA, UP)}}
 write("data/minimum-wages.json", json.dumps(data, ensure_ascii=False, indent=1))
 
 URLS = []

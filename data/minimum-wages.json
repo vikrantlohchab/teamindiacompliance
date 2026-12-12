@@ -611,6 +611,40 @@
     }
    ],
    "authority": "Office of the Commissioner (Labour), Government of NCT of Delhi",
+   "earlier": [
+    {
+     "id": "2024-10-01",
+     "label": "1st Oct, 2024",
+     "effective": "1 October 2024",
+     "note": "Rates in force before the 1 April 2025 dearness allowance, as shown in the Delhi Labour Commissioner's order dated 15 April 2025.",
+     "rows": [
+      [
+       "Unskilled",
+       18066
+      ],
+      [
+       "Semi-skilled",
+       19929
+      ],
+      [
+       "Skilled",
+       21917
+      ],
+      [
+       "Non-matriculates",
+       19929
+      ],
+      [
+       "Matriculates but not graduates",
+       21917
+      ],
+      [
+       "Graduates and above",
+       23836
+      ]
+     ]
+    }
+   ],
    "checks": [
     {
      "label": "Unskilled",
@@ -678,6 +712,7 @@
     }
    ],
    "authority": "Labour Department, Government of Haryana",
+   "earlier": [],
    "checks": [
     {
      "label": "Unskilled",
@@ -706,6 +741,7 @@
    "note": "Published summaries disagree on how the rates are tiered by district, and we could not open the official notification to confirm the category-wise rates. We are therefore not publishing UP figures yet. Please check the UP Labour Department site for the notification that applies to your district.",
    "tables": [],
    "authority": "Labour Department, Government of Uttar Pradesh",
+   "earlier": [],
    "checks": []
   }
  }
