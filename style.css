@@ -802,9 +802,7 @@ nav.top {
 .ts-tab.active { background: #fff; box-shadow: var(--shadow-md); }
 .ts-bar { position: absolute; left: 16px; right: 16px; bottom: 8px; height: 2px; background: var(--border); border-radius: 2px; display: none; overflow: hidden; }
 .ts-tab.active .ts-bar { display: block; }
-.ts-bar::after { content: ""; display: block; height: 100%; width: 0; background: var(--saffron); animation: ts-fill 7s linear forwards; }
-.ts-wrap.paused .ts-bar::after { animation-play-state: paused; }
-@keyframes ts-fill { to { width: 100%; } }
+.ts-bar::after { content: ""; display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--saffron); }
 .ts-panels { background: #fff; border-radius: 24px; padding: 48px 56px; box-shadow: var(--shadow-lg); min-height: 380px; }
 .ts-panel { display: none; }
 .ts-panel.active { display: block; animation: ts-in .4s ease; }

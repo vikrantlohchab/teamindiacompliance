@@ -404,12 +404,18 @@
   </section>
   <script>
   (function(){
-    var tabs=[].slice.call(document.querySelectorAll('.ts-tab')),panels=[].slice.call(document.querySelectorAll('.ts-panel')),cur=0,timer;
-    function show(i){cur=i;tabs.forEach(function(t,j){t.classList.toggle('active',j===i);t.setAttribute('aria-selected',j===i);});panels.forEach(function(p,j){p.classList.toggle('active',j===i);});}
-    function auto(){clearInterval(timer);timer=setInterval(function(){show((cur+1)%tabs.length);},7000);}
-    tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);auto();});});
-    var box=document.querySelector('.ts-wrap');box.addEventListener('mouseenter',function(){clearInterval(timer);box.classList.add('paused');});box.addEventListener('mouseleave',function(){box.classList.remove('paused');auto();});
-    auto();
+    var tabs=[].slice.call(document.querySelectorAll('.ts-tab')),panels=[].slice.call(document.querySelectorAll('.ts-panel')),box=document.querySelector('.ts-wrap'),
+        cur=0,start=performance.now(),pausedAt=0,DUR=7000;
+    function bar(i){return tabs[i].querySelector('.ts-bar');}
+    function show(i){cur=i;start=performance.now();tabs.forEach(function(t,j){t.classList.toggle('active',j===i);t.setAttribute('aria-selected',j===i);bar(j).style.setProperty('--p',0);});panels.forEach(function(p,j){p.classList.toggle('active',j===i);});}
+    function tick(now){
+      if(!pausedAt){var p=(now-start)/DUR;if(p>=1)show((cur+1)%tabs.length);else bar(cur).style.setProperty('--p',p);}
+      requestAnimationFrame(tick);
+    }
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});});
+    box.addEventListener('mouseenter',function(){pausedAt=performance.now();});
+    box.addEventListener('mouseleave',function(){start+=performance.now()-pausedAt;pausedAt=0;});
+    requestAnimationFrame(tick);
   })();
   </script>
 
