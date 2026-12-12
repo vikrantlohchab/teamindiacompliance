@@ -165,7 +165,7 @@
     el("#sa-retake").addEventListener("click", reset);
     push("tci_complete", { score: score, band: b.name, industry: info.industry || "", size: info.size || "" });
     show("sa-report");
-    if (DELIVERY && info.phone) deliver();
+    if (DELIVERY && info.phone) deliver(); else if (!DELIVERY) lead(false);
     requestAnimationFrame(function () { setTimeout(function () { var n = el(".needle"); if (n) n.style.transform = "rotate(" + n.getAttribute("data-rot") + "deg)"; }, 80); });
   }
   var last = null, tsId = null;
@@ -205,13 +205,13 @@
   }
   var leadSent = false;
   function lead(delivered) {          // lead notification to the team (consented; reuses the site's Web3Forms inbox)
-    if (leadSent || !info.consent) return; leadSent = true;
+    if (leadSent || (DELIVERY && !info.consent)) return; leadSent = true;
     try {
       var f = new FormData();
       f.append("access_key", LEAD_FORM.key); f.append("from_name", "TeamIndia Compliance TCI"); f.append("subject", "TCI self-assessment lead: " + info.company + " (" + last.score + "/100)");
-      f.append("name", info.name); f.append("company", info.company); f.append("phone", "+" + info.phone); f.append("city", info.city);
+      f.append("name", info.name); f.append("company", info.company); f.append("phone", info.phone ? "+" + info.phone : ""); f.append("city", info.city);
       f.append("industry", info.industry || ""); f.append("employees", info.size || ""); f.append("score", last.score + "/100"); f.append("band", last.band.name);
-      f.append("whatsapp_report_delivered", delivered ? "yes" : "no"); f.append("consent", "Agreed to receive the report on WhatsApp and be contacted");
+      f.append("whatsapp_report_delivered", DELIVERY ? (delivered ? "yes" : "no") : "n/a"); f.append("consent", DELIVERY ? "Agreed to receive the report on WhatsApp and be contacted" : "Informed on form that details are shared with the team");
       fetch(LEAD_FORM.url, { method: "POST", body: f, headers: { Accept: "application/json" } });
     } catch (e) {}
   }
