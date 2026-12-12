@@ -1,0 +1,561 @@
+{
+ "verified": "2026-11-11",
+ "daysPerMonth": 26,
+ "central": {
+  "effective": "1 October 2026",
+  "source": "https://labourbureau.gov.in/uploads/public/notice/VDA-orders-October-2026-1pdf-f1c4d10c67a017bf34cd65319b294b99.pdf",
+  "notification": "Order File No. 6/1/2026-VDA dated 30 September 2026 (VDA revision under Notification S.O. 2451(E) dated 12 May 2026, CPI-IW 431.42)",
+  "groups": [
+   {
+    "id": "construction",
+    "name": "Construction or maintenance of roads or runways, building operations, underground cabling, water supply and sewerage lines",
+    "columns": [
+     "Area A",
+     "Area B",
+     "Area C"
+    ],
+    "zoned": true,
+    "rows": [
+     {
+      "label": "Unskilled",
+      "cells": [
+       {
+        "b": 523,
+        "v": 317,
+        "t": 840
+       },
+       {
+        "b": 437,
+        "v": 267,
+        "t": 704
+       },
+       {
+        "b": 350,
+        "v": 215,
+        "t": 565
+       }
+      ]
+     },
+     {
+      "label": "Semi-skilled / Unskilled supervisory",
+      "cells": [
+       {
+        "b": 579,
+        "v": 354,
+        "t": 933
+       },
+       {
+        "b": 494,
+        "v": 300,
+        "t": 794
+       },
+       {
+        "b": 410,
+        "v": 251,
+        "t": 661
+       }
+      ]
+     },
+     {
+      "label": "Skilled / Clerical",
+      "cells": [
+       {
+        "b": 637,
+        "v": 387,
+        "t": 1024
+       },
+       {
+        "b": 579,
+        "v": 354,
+        "t": 933
+       },
+       {
+        "b": 494,
+        "v": 300,
+        "t": 794
+       }
+      ]
+     },
+     {
+      "label": "Highly skilled",
+      "cells": [
+       {
+        "b": 693,
+        "v": 418,
+        "t": 1111
+       },
+       {
+        "b": 637,
+        "v": 387,
+        "t": 1024
+       },
+       {
+        "b": 579,
+        "v": 354,
+        "t": 933
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "agriculture",
+    "name": "Agriculture",
+    "columns": [
+     "Area A",
+     "Area B",
+     "Area C"
+    ],
+    "zoned": true,
+    "rows": [
+     {
+      "label": "Unskilled",
+      "cells": [
+       {
+        "b": 333,
+        "v": 204,
+        "t": 537
+       },
+       {
+        "b": 303,
+        "v": 188,
+        "t": 491
+       },
+       {
+        "b": 300,
+        "v": 186,
+        "t": 486
+       }
+      ]
+     },
+     {
+      "label": "Semi-skilled / Unskilled supervisory",
+      "cells": [
+       {
+        "b": 364,
+        "v": 223,
+        "t": 587
+       },
+       {
+        "b": 335,
+        "v": 204,
+        "t": 539
+       },
+       {
+        "b": 307,
+        "v": 189,
+        "t": 496
+       }
+      ]
+     },
+     {
+      "label": "Skilled / Clerical",
+      "cells": [
+       {
+        "b": 395,
+        "v": 242,
+        "t": 637
+       },
+       {
+        "b": 364,
+        "v": 223,
+        "t": 587
+       },
+       {
+        "b": 334,
+        "v": 204,
+        "t": 538
+       }
+      ]
+     },
+     {
+      "label": "Highly skilled",
+      "cells": [
+       {
+        "b": 438,
+        "v": 267,
+        "t": 705
+       },
+       {
+        "b": 407,
+        "v": 248,
+        "t": 655
+       },
+       {
+        "b": 364,
+        "v": 223,
+        "t": 587
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "loading",
+    "name": "Loading and unloading (goods sheds, railway parcel offices, godowns, warehouses, docks and ports, airports)",
+    "columns": [
+     "Area A",
+     "Area B",
+     "Area C"
+    ],
+    "zoned": true,
+    "rows": [
+     {
+      "label": "All workers",
+      "cells": [
+       {
+        "b": 523,
+        "v": 317,
+        "t": 840
+       },
+       {
+        "b": 437,
+        "v": 267,
+        "t": 704
+       },
+       {
+        "b": 350,
+        "v": 215,
+        "t": 565
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sweeping",
+    "name": "Sweeping and cleaning (excluding activities prohibited under the Manual Scavengers Act, 1993)",
+    "columns": [
+     "Area A",
+     "Area B",
+     "Area C"
+    ],
+    "zoned": true,
+    "rows": [
+     {
+      "label": "All workers",
+      "cells": [
+       {
+        "b": 523,
+        "v": 317,
+        "t": 840
+       },
+       {
+        "b": 437,
+        "v": 267,
+        "t": 704
+       },
+       {
+        "b": 350,
+        "v": 215,
+        "t": 565
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "watch",
+    "name": "Watch and ward",
+    "columns": [
+     "Area A",
+     "Area B",
+     "Area C"
+    ],
+    "zoned": true,
+    "rows": [
+     {
+      "label": "Without arms",
+      "cells": [
+       {
+        "b": 637,
+        "v": 387,
+        "t": 1024
+       },
+       {
+        "b": 579,
+        "v": 354,
+        "t": 933
+       },
+       {
+        "b": 494,
+        "v": 300,
+        "t": 794
+       }
+      ]
+     },
+     {
+      "label": "With arms",
+      "cells": [
+       {
+        "b": 693,
+        "v": 418,
+        "t": 1111
+       },
+       {
+        "b": 637,
+        "v": 387,
+        "t": 1024
+       },
+       {
+        "b": 579,
+        "v": 354,
+        "t": 933
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mines",
+    "name": "Mines (gypsum, bauxite, manganese, copper, iron ore, granite, marble, mica, lignite and other notified mines)",
+    "columns": [
+     "Above ground",
+     "Below ground"
+    ],
+    "zoned": false,
+    "rows": [
+     {
+      "label": "Unskilled",
+      "cells": [
+       {
+        "b": 350,
+        "v": 215,
+        "t": 565
+       },
+       {
+        "b": 437,
+        "v": 267,
+        "t": 704
+       }
+      ]
+     },
+     {
+      "label": "Semi-skilled / Unskilled supervisory",
+      "cells": [
+       {
+        "b": 437,
+        "v": 267,
+        "t": 704
+       },
+       {
+        "b": 523,
+        "v": 317,
+        "t": 840
+       }
+      ]
+     },
+     {
+      "label": "Skilled / Clerical",
+      "cells": [
+       {
+        "b": 523,
+        "v": 317,
+        "t": 840
+       },
+       {
+        "b": 610,
+        "v": 369,
+        "t": 979
+       }
+      ]
+     },
+     {
+      "label": "Highly skilled",
+      "cells": [
+       {
+        "b": 610,
+        "v": 369,
+        "t": 979
+       },
+       {
+        "b": 683,
+        "v": 412,
+        "t": 1095
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "areaA": [
+   "Ahmedabad",
+   "Bengaluru",
+   "Delhi",
+   "Greater Mumbai",
+   "Kolkata",
+   "Navi Mumbai",
+   "Hyderabad",
+   "Kanpur",
+   "Chennai",
+   "Nagpur",
+   "Lucknow",
+   "Pune",
+   "Faridabad complex",
+   "Ghaziabad",
+   "Noida",
+   "Secunderabad",
+   "Gurgaon"
+  ],
+  "areaB": [
+   "Agra",
+   "Ajmer",
+   "Aligarh",
+   "Allahabad",
+   "Amravati",
+   "Amritsar",
+   "Asansol",
+   "Aurangabad",
+   "Bareilly",
+   "Belgaum",
+   "Bhavnagar",
+   "Bhiwandi",
+   "Bhopal",
+   "Bhubaneshwar",
+   "Bikaner",
+   "Bokaro Steel City",
+   "Chandigarh",
+   "Coimbatore",
+   "Cuttack",
+   "Dehradun",
+   "Dhanbad",
+   "Durgapur",
+   "Durg-Bhilai Nagar",
+   "Erode",
+   "Firozabad",
+   "Goa",
+   "Gorakhpur",
+   "Greater Visakhapatnam",
+   "Gulbarga",
+   "Guntur",
+   "Guwahati",
+   "Gwalior",
+   "Hubli-Dharwad",
+   "Indore",
+   "Jabalpur",
+   "Jaipur",
+   "Jalandhar",
+   "Jalandhar-Cantt.",
+   "Jammu",
+   "Jamnagar",
+   "Jamshedpur",
+   "Jhansi",
+   "Jodhpur",
+   "Kannur",
+   "Kochi",
+   "Kolhapur",
+   "Kollam",
+   "Kota",
+   "Kozhikode",
+   "Ludhiana",
+   "Madurai",
+   "Malappuram",
+   "Malegaon",
+   "Mangalore",
+   "Meerut",
+   "Moradabad",
+   "Mysore",
+   "Nanded Waghala",
+   "Nasik",
+   "Nellore",
+   "Panchkula",
+   "Patna",
+   "Port Blair",
+   "Puducherry",
+   "Raipur",
+   "Raurkela",
+   "Rajkot",
+   "Ranchi",
+   "Saharanpur",
+   "Salem",
+   "Sangli",
+   "Shillong",
+   "Siliguri",
+   "Solapur",
+   "Srinagar",
+   "Surat",
+   "Thiruvananthapuram",
+   "Thrissur",
+   "Tiruchirappalli",
+   "Tiruppur",
+   "Ujjain",
+   "Vadodara",
+   "Varanasi",
+   "Vasai-Virar City",
+   "Vijayawada",
+   "Vishakhapatnam",
+   "Warangal"
+  ]
+ },
+ "states": {
+  "delhi": {
+   "name": "Delhi",
+   "effective": "1 April 2025",
+   "status": "official",
+   "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da15april2025.pdf",
+   "notification": "Order F.No.(142)/02/MW/VII/Part file/211-241 dated 15 April 2025 (dearness allowance for 1 April 2025, CPI-IW 413.42)",
+   "note": "Delhi revises dearness allowance on 1 April and 1 October, based on six-monthly CPI-IW averages. The latest order published on the Delhi Labour Department website when we last checked is the one above. Check labour.delhi.gov.in for any newer order before applying a figure.",
+   "checks": [
+    {
+     "label": "Unskilled",
+     "monthly": 18456
+    },
+    {
+     "label": "Semi-skilled",
+     "monthly": 20371
+    },
+    {
+     "label": "Skilled",
+     "monthly": 22411
+    },
+    {
+     "label": "Clerical: non-matriculates",
+     "monthly": 20371
+    },
+    {
+     "label": "Clerical: matriculates",
+     "monthly": 22411
+    },
+    {
+     "label": "Clerical: graduates and above",
+     "monthly": 24356
+    }
+   ]
+  },
+  "haryana": {
+   "name": "Haryana",
+   "effective": "1 April 2026",
+   "status": "reported",
+   "source": "https://storage.hrylabour.gov.in/uploads/labour_laws/Y2026/Oct/W1/D05/1791186016.pdf",
+   "notification": "Notification dated 9 April 2026 fixing minimum rates of wages (effective 1 April 2026)",
+   "note": "These figures are as consistently reported in published summaries of the 9 April 2026 notification. The official Labour Commissioner circular above confirms the notification exists and must be implemented in all establishments, including petty establishments, but we have not yet attached the gazette copy with the rate table. Confirm with the Haryana Labour Department before relying on a figure.",
+   "checks": [
+    {
+     "label": "Unskilled",
+     "monthly": 15220.71
+    },
+    {
+     "label": "Semi-skilled",
+     "monthly": 16780.74
+    },
+    {
+     "label": "Skilled",
+     "monthly": 18500.81
+    },
+    {
+     "label": "Highly skilled",
+     "monthly": 19425.85
+    }
+   ]
+  },
+  "uttar-pradesh": {
+   "name": "Uttar Pradesh",
+   "effective": "1 April 2026 (reported)",
+   "status": "pending",
+   "source": "http://uplabour.gov.in/LC/DynamicPages/Go.aspx",
+   "notification": "Notification reported as No. 374/36-2-2026-2041256 dated 17 April 2026, revising minimum wages from 1 April 2026",
+   "note": "Published summaries disagree on how the rates are tiered by district, and we could not open the official notification to confirm the category-wise rates. We are therefore not publishing UP figures yet. Please check the UP Labour Department site for the notification that applies to your district.",
+   "checks": []
+  }
+ }
+}

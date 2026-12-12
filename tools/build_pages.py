@@ -48,6 +48,8 @@ if 'href="/locations/"' not in FOOTER:
     assert k in FOOTER; FOOTER = FOOTER.replace(k, k + '<li><a href="/locations/">All locations →</a></li>', 1)
 
 FOOTER = FOOTER.replace('<li><a>Privacy Policy</a></li>', '<li><a href="/privacy-policy/">Privacy Policy</a></li>')
+if 'href="/minimum-wages/"' not in FOOTER:
+    FOOTER = FOOTER.replace('<li><a href="/resources/">Guides</a></li>', '<li><a href="/minimum-wages/">Minimum Wages</a></li><li><a href="/resources/">Guides</a></li>', 1)
 
 def head(title, desc, path, lds):
     return f"""<meta charset="UTF-8">

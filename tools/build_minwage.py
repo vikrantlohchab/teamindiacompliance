@@ -1,0 +1,229 @@
+"""Minimum wage section: data/minimum-wages.json + /minimum-wages/ (interactive tool) + one page per jurisdiction.
+Run after build_nav.py / build_blog.py / build_pages.py:  python3 tools/build_minwage.py   (idempotent)
+Data lives in tools/minwage_data.py (transcribed from official notifications)."""
+import html, json, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+from minwage_data import *
+
+BASE = "https://teamindiacompliance.com"
+PHONE_DISPLAY, PHONE_TEL, WA = "+91 86838 52482", "+918683852482", "918683852482"
+def read(p): return open(p, encoding="utf-8").read()
+def write(p, s):
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True); open(p, "w", encoding="utf-8").write(s)
+def esc(s): return html.escape(str(s), quote=True)
+def inr(n): return "₹" + (f"{n:,.2f}" if isinstance(n, float) and n != int(n) else f"{int(n):,}")
+def li(items): return "".join(f"<li>{i}</li>" for i in items)
+
+tpl = read("services/epf-registration/index.html")
+NAV = tpl[tpl.index('<nav class="top'):tpl.index("</nav>") + 6]
+FOOTER = tpl[tpl.index("<!-- FOOTER -->"):tpl.index("</footer>") + 9]
+GTM_HEAD = re.search(r"<!-- GTM --><script>.*?<!-- End GTM -->", tpl, re.S).group(0)
+GTM_BODY = re.search(r"<!-- GTM \(noscript\) -->.*?<!-- End GTM \(noscript\) -->", tpl, re.S).group(0)
+
+def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>"
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
+def faq_ld(faqs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+def faq_html(faqs): return "".join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{esc(q)}</summary><div class="ans">{esc(a)}</div></details>' for i, (q, a) in enumerate(faqs))
+
+def page(title, desc, path, crumbs, h1, lead, main, extra_head="", extra_body=""):
+    ch = " › ".join(f'<a href="{u}">{n}</a>' for n, u in crumbs[:-1]) + f" › <span>{crumbs[-1][0]}</span>"
+    lds = crumbs_ld(crumbs)
+    side = f"""<aside class="side">
+        <div class="side-card"><h4>Check your payroll</h4><p>We review salary structures against minimum wages and the Code on Wages.</p>
+          <a href="/#contact" class="btn btn-primary" style="width:100%;justify-content:center" data-cta="mw-consult">Free Consultation →</a>
+          <a data-wa="sidebar" data-wa-msg="Hi TeamIndia Compliance, I would like a payroll review against minimum wages." href="https://wa.me/{WA}" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:10px">💬 Free health check on WhatsApp</a></div>
+        <div class="side-card"><h4>Minimum wages</h4><ul>{li(f'<a href="/minimum-wages/{j["slug"]}/">{j["name"]}</a>' for j in JURIS)}<li><a href="/minimum-wages/"><b>Rate checker →</b></a></li></ul></div>
+        <div class="side-card"><h4>Related</h4><ul><li><a href="/services/payroll-audit/">Payroll Audit</a></li><li><a href="/compliance-score/">Check Your Compliance Score</a></li><li><a href="/blog/payroll-ready-for-new-labour-codes-50-percent-wage-rule/">The 50% wage rule</a></li></ul></div>
+      </aside>"""
+    return f"""<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+  {GTM_HEAD}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{BASE}{path}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0A2463">
+  <link rel="icon" href="/tic-logo.jpeg">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="TeamIndia Compliance"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/tic-logo.jpeg"><meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  {ld(lds)}{extra_head}
+</head>
+
+<body>
+  {GTM_BODY}
+
+  {NAV}
+
+  <section class="hero sub">
+    <div class="container">
+      <div class="crumbs" aria-label="Breadcrumb">{ch}</div>
+      <h1>{h1}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container page-grid">
+      <div class="prose">
+{main}
+      </div>
+      {side}
+    </div>
+  </section>
+
+  {FOOTER}
+
+<script src="/wa.js" defer></script>
+<script src="/nav.js" defer></script>
+<script src="/analytics.js" defer></script>{extra_body}
+</body>
+
+</html>
+"""
+
+def cell_html(c, daily=True):
+    return f'<b>{inr(c["t"])}</b><small>{c["b"]} + {c["v"]}</small><small>{inr(c["t"] * DAYS)}/month*</small>'
+
+def source_box(j):
+    label = j.get("sourceLabel") or j["notification"]
+    status = {"official": "Rates transcribed from the official notification below.",
+              "reported": "Rates as consistently reported; the official gazette copy with the rate table is not yet attached. See the note.",
+              "pending": "Rates not yet published here, pending verification from the official notification."}[j["status"]]
+    return (f'<div class="mw-src"><strong>Source:</strong> {esc(j["authority"])}<br><strong>Notification:</strong> {esc(j["notification"])}<br>'
+            f'<strong>Official document:</strong> <a href="{esc(j["source"])}" target="_blank" rel="noopener">{esc(label)}</a><br>'
+            f'<strong>Last verified:</strong> {VERIFIED}. {status}</div>')
+
+DISCLAIM = ('<p class="mw-note"><em>General information from government notifications, not legal advice. Rates are revised periodically; confirm against the current official notification before applying a figure.</em></p>')
+
+def central_main():
+    out = [source_box(CENTRAL),
+           f"<p>These are the minimum rates of wages (basic plus variable dearness allowance) for the central sphere, effective <strong>{CENTRAL['effective']}</strong>. They apply to scheduled employments under the Central Government's authority. The Chief Labour Commissioner (Central) revises the VDA twice a year, on 1 April and 1 October.</p>",
+           "<p class=\"mw-note\">* Monthly figures are shown as the daily rate multiplied by 26 days, the convention used by the Chief Labour Commissioner (Central). Daily rates come directly from the order.</p>"]
+    for g in CENTRAL["groups"]:
+        head = "".join(f"<th>{esc(c)}</th>" for c in g["columns"])
+        body = "".join(f'<tr><td>{esc(r["label"])}</td>' + "".join(f"<td>{cell_html(c)}</td>" for c in r["cells"]) + "</tr>" for r in g["rows"])
+        out.append(f'<h2 id="{g["id"]}">{esc(g["name"])}</h2><div class="tbl mw-tbl"><table><thead><tr><th>Category</th>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+    p = CENTRAL["piece"]
+    body = "".join(f"<tr><td>{esc(l)}</td><td>{b:,}</td><td>{v:,}</td><td><b>{inr(b + v)}</b></td></tr>" for l, b, v in p["rows"])
+    out.append(f'<h2 id="{p["id"]}">{esc(p["name"])}</h2><p>{esc(p["note"])}</p><div class="tbl mw-tbl"><table><thead><tr><th>Item of work</th><th>Basic (₹)</th><th>VDA (₹)</th><th>Total (₹)</th></tr></thead><tbody>{body}</tbody></table></div>')
+    out.append(f'<h2>Which area is my city?</h2><p><strong>Area A:</strong> {esc(", ".join(CENTRAL["areaA"]))}.</p><p><strong>Area B:</strong> {esc(", ".join(CENTRAL["areaB"]))}.</p><p><strong>Area C:</strong> all other areas to which the Minimum Wages Act extends.</p>')
+    out.append('<p>In Delhi NCR, Delhi, Gurgaon, Noida, Ghaziabad and the Faridabad complex are Area A. Panchkula and Chandigarh are Area B. Other Haryana towns such as Sonipat, Rohtak, Manesar-Bawal belts outside the Gurgaon limits and Jhajjar fall in Area C.</p>')
+    out.append(f"<h2>Frequently asked questions</h2><div class=\"faq-list\">{faq_html(FAQ['central'])}</div>")
+    return "\n".join(out) + DISCLAIM
+
+def state_main(j):
+    out = [source_box(j), f"<p>{esc(j['note'])}</p>"]
+    for t in j["tables"]:
+        head = "".join(f"<th>{esc(h)}</th>" for h in t["head"])
+        body = "".join("<tr>" + "".join(f"<td>{inr(c) if isinstance(c, int) and i else esc(c) if i == 0 else ('₹' + c)}</td>" for i, c in enumerate(r)) + "</tr>" for r in t["rows"])
+        out.append(f'<h2>{esc(t["name"])}</h2><div class="tbl mw-tbl"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+    if j["status"] == "pending":
+        out.append('<p>In the meantime, see our <a href="/locations/noida/">Noida</a> and <a href="/locations/uttar-pradesh/">Uttar Pradesh</a> compliance pages, or <a href="/#contact">talk to us</a> and we will confirm the rates that apply to your district.</p>'.replace('<a href="/locations/uttar-pradesh/">Uttar Pradesh</a>', '<a href="/locations/delhi-ncr/">Delhi NCR</a>'))
+    key = j["slug"]
+    out.append(f"<h2>Frequently asked questions</h2><div class=\"faq-list\">{faq_html(FAQ[key])}</div>")
+    return "\n".join(out) + DISCLAIM
+
+FAQ = {
+ "central": [("Who do central sphere minimum wages apply to?", "To scheduled employments under the Central Government's authority, such as railways, mines, ports, airports and central government establishments. State employers follow their own state's notified rates."),
+             ("How often are central sphere rates revised?", "The variable dearness allowance is revised twice a year, effective 1 April and 1 October, linked to the Consumer Price Index for Industrial Workers."),
+             ("How is the monthly figure calculated?", "The Chief Labour Commissioner (Central) shows monthly figures as the daily rate multiplied by 26 days. The orders themselves state daily rates.")],
+ "delhi": [("What is the minimum wage in Delhi?", "From 1 April 2025, ₹18,456 per month (₹710 per day) for unskilled, ₹20,371 (₹784) for semi-skilled and ₹22,411 (₹862) for skilled workers, per the Delhi Labour Department order dated 15 April 2025."),
+           ("How often does Delhi revise minimum wages?", "Delhi revises dearness allowance on 1 April and 1 October, based on six-monthly CPI-IW averages. Check the Delhi Labour Department site for any newer order."),
+           ("Do clerical staff have separate rates in Delhi?", "Yes. Clerical and supervisory staff have separate rates by education: ₹20,371 for non-matriculates, ₹22,411 for matriculates who are not graduates and ₹24,356 for graduates and above per month.")],
+ "haryana": [("What is the minimum wage in Haryana?", "As reported for the notification dated 9 April 2026 (effective 1 April 2026): ₹15,220.71 unskilled, ₹16,780.74 semi-skilled, ₹18,500.81 skilled and ₹19,425.85 highly skilled per month. Confirm against the official notification."),
+             ("Does the Haryana revision apply to small establishments?", "Yes. A Labour Commissioner circular dated 5 October 2026 directs inspectors to implement the 9 April 2026 notification in all establishments, including petty establishments."),
+             ("Which minimum wage applies in Gurugram or Manesar?", "Haryana's state rates apply to scheduled employments in Gurugram and Manesar. Central sphere establishments follow the central rates (Area A for Gurgaon).")],
+ "uttar-pradesh": [("Why are Uttar Pradesh rates not listed here?", "Published summaries disagree on how UP's 2026 rates are tiered by district, and we have not yet verified the category-wise rates from the official notification, so we do not publish them."),
+                   ("Where can I find the official UP notification?", "On the Uttar Pradesh Labour Department website. The revision is reported as a notification dated 17 April 2026 effective 1 April 2026."),
+                   ("Can you confirm the rate for my Noida unit?", "Yes. Contact us and we will confirm the rate that applies to your district and employment.")],
+}
+
+# ---------- data/minimum-wages.json (for the rate checker) ----------
+data = {"verified": VERIFIED, "daysPerMonth": DAYS,
+        "central": {"effective": CENTRAL["effective"], "source": CENTRAL["source"], "notification": CENTRAL["notification"], "groups": CENTRAL["groups"],
+                    "areaA": CENTRAL["areaA"], "areaB": CENTRAL["areaB"]},
+        "states": {j["slug"]: {"name": j["name"], "effective": j["effective"], "status": j["status"], "source": j["source"], "notification": j["notification"],
+                               "note": j["note"], "checks": [{"label": l, "monthly": m} for l, m in j["checks"]]} for j in (DELHI, HARYANA, UP)}}
+write("data/minimum-wages.json", json.dumps(data, ensure_ascii=False, indent=1))
+
+URLS = []
+# ---------- jurisdiction pages ----------
+TITLES = {
+ "central": ("Central Sphere Minimum Wages from 1 October 2026 (Area A, B, C) | TeamIndia Compliance", "Central Minimum Wages from 1 Oct 2026", "Daily minimum rates (basic plus VDA) for construction, agriculture, loading, sweeping, watch and ward and mines, by Area A, B and C. From the Labour Bureau order."),
+ "delhi": ("Minimum Wages in Delhi: Rates per Month and Day (from 1 April 2025) | TeamIndia Compliance", "Minimum Wages in Delhi", "Delhi minimum wages for unskilled, semi-skilled, skilled and clerical staff, from the Delhi Labour Department order of 15 April 2025."),
+ "haryana": ("Minimum Wages in Haryana 2026: Rates from 1 April 2026 | TeamIndia Compliance", "Minimum Wages in Haryana (from 1 April 2026)", "Haryana minimum wages for unskilled, semi-skilled, skilled and highly skilled workers under the notification dated 9 April 2026."),
+ "uttar-pradesh": ("Minimum Wages in Uttar Pradesh 2026: Where to Check | TeamIndia Compliance", "Minimum Wages in Uttar Pradesh", "What we know about Uttar Pradesh's 2026 minimum wage revision and where to check the official notification."),
+}
+for j in JURIS:
+    t, h1, desc = TITLES[j["slug"]]
+    path = f"/minimum-wages/{j['slug']}/"
+    main = central_main() if j["slug"] == "central" else state_main(j)
+    faqs = FAQ[j["slug"]]
+    write(f"minimum-wages{'/' + j['slug']}/index.html" if False else f"minimum-wages/{j['slug']}/index.html",
+          page(t, desc, path, [("Home", "/"), ("Minimum Wages", "/minimum-wages/"), (j["name"], path)], h1,
+               f"Effective {esc(j['effective'])}. Official figures with the source notification and a last-verified date.", main, ld(faq_ld(faqs))))
+    URLS.append(path)
+
+# ---------- hub with the interactive rate checker ----------
+hub_main = f"""<div id="mw" class="mw-tool" aria-live="polite">
+        <noscript><p>Please enable JavaScript to use the rate checker, or open a page below.</p></noscript>
+      </div>
+      <h2>Minimum wages by jurisdiction</h2>
+      <ul class="link-grid">{li(f'<a href="/minimum-wages/{j["slug"]}/">{j["name"]}</a> (effective {esc(j["effective"])})' for j in JURIS)}</ul>
+      <h2>How to use these rates</h2>
+      <p>Minimum wages are set by the central or state government for each scheduled employment and skill category, and are revised for inflation (the variable dearness allowance) twice a year. Compare the total wage you pay (basic plus dearness allowance) with the notified rate for your state, employment and category.</p>
+      <p>The Code on Wages, 2019 also defines "wages" for statutory purposes. See our guide to the <a href="/blog/payroll-ready-for-new-labour-codes-50-percent-wage-rule/">50% wage rule</a> and how it affects payroll, or take a free <a href="/compliance-score/">compliance score check</a>.</p>
+      <p class="mw-note">Every figure comes from a government notification linked on its page, with a last-verified date. Where we could not confirm a figure from the official document, we say so.</p>"""
+write("minimum-wages/index.html", page("Minimum Wages in India: Rate Checker for Delhi, Haryana and Central | TeamIndia Compliance",
+      "Check minimum wage rates for Delhi, Haryana and the central sphere, with sources and last-verified dates. Free rate checker and wage comparison.",
+      "/minimum-wages/", [("Home", "/"), ("Minimum Wages", "/minimum-wages/")], "Minimum Wages in India: Rate Checker",
+      "Pick a jurisdiction, employment and category to see the minimum wage, and check whether your wages meet it.", hub_main,
+      "", '\n<script src="/minwage.js" defer></script>'))
+URLS.append("/minimum-wages/")
+
+# ---------- CSS ----------
+css = read("style.css")
+if "/* === MINWAGE === */" not in css:
+    css += """
+/* === MINWAGE === */
+.mw-tool { background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-md); padding: 28px; margin-bottom: 36px; }
+.mw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.mw-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--navy); }
+.mw-grid select, .mw-grid input, .mw-check input { font: inherit; font-size: 15px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); width: 100%; }
+.mw-grid select:focus, .mw-grid input:focus, .mw-check input:focus { outline: none; border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(232, 119, 34, .15); }
+.mw-hint { font-weight: 500; font-size: 12px; color: var(--muted); }
+.mw-result { margin-top: 22px; background: var(--bg-cream); border: 1px solid #F6D2B3; border-radius: 16px; padding: 22px; }
+.mw-big { display: flex; flex-wrap: wrap; gap: 8px 36px; align-items: baseline; }
+.mw-big b { font-size: 34px; color: var(--navy); font-weight: 800; } .mw-big span { font-size: 13px; color: var(--muted); font-weight: 600; display: block; }
+.mw-sub { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.mw-check { margin-top: 18px; padding-top: 18px; border-top: 1px dashed #E9C7A5; display: grid; gap: 10px; }
+.mw-check label { font-size: 13px; font-weight: 600; color: var(--navy); }
+.mw-verdict { padding: 12px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.mw-ok { background: var(--green-light); color: var(--green); } .mw-bad { background: #FDE3E3; color: #B42318; } .mw-warn { background: #FFF4D6; color: #8A6100; }
+.mw-src { background: var(--bg-light); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
+.mw-src a { color: var(--saffron); font-weight: 600; word-break: break-word; }
+.mw-note { font-size: 13px; color: var(--muted); }
+.mw-tbl td small { display: block; font-size: 12px; color: var(--muted); }
+.mw-tbl td b { font-size: 15px; color: var(--navy); }
+@media (max-width: 700px) { .mw-grid { grid-template-columns: 1fr; } .mw-tool { padding: 20px 16px; } }
+"""
+    write("style.css", css)
+
+# ---------- sitemap ----------
+sm = read("sitemap.xml")
+for p in URLS: sm = re.sub(r"  <url><loc>" + re.escape(BASE + p) + r"</loc>.*?</url>\n", "", sm)
+sm = sm.replace("</urlset>", "".join(f"  <url><loc>{BASE}{p}</loc><lastmod>{VERIFIED}</lastmod></url>\n" for p in URLS) + "</urlset>")
+write("sitemap.xml", sm)
+print("minimum wage pages:", len(URLS))

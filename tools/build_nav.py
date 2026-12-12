@@ -12,7 +12,7 @@ def dd(label, inner, wide=False):
     return f'<li class="has-dd"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">{label}</button><div class="dd{" wide" if wide else ""}">{inner}</div></li>'
 svc = "".join(f'<div><h5>{g}</h5>' + "".join(f'<a href="/services/{s}/">{n}</a>' for s, n in items) + "</div>" for g, items in SERVICES.items())
 loc = "".join(f'<a href="/locations/{s}/">{n}</a>' for s, n in LOCS) + '<a href="/locations/"><b>All locations →</b></a>'
-res = '<a href="/blog/">Blog</a><a href="/compliance-score/">Check Your Compliance Score</a><a href="/resources/">Guides</a>'
+res = '<a href="/blog/">Blog</a><a href="/compliance-score/">Check Your Compliance Score</a><a href="/minimum-wages/">Minimum Wages</a><a href="/resources/">Guides</a>'
 NAV = f'''<nav class="top nav-v2" aria-label="Main">
     <div class="nav-inner">
       <a class="logo" href="/" aria-label="TeamIndia Compliance, go to homepage">
@@ -35,11 +35,12 @@ NAV = f'''<nav class="top nav-v2" aria-label="Main">
       <button type="button" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
     </div>
   </nav>'''
-pat = re.compile(r'<nav class="top">.*?</nav>', re.S)
+pat = re.compile(r'<nav class="top[^"]*"[^>]*>.*?</nav>', re.S)
 n = 0
 for f in glob.glob("**/*.html", recursive=True):
     if f.startswith(("tic-logo", "tools/")): continue
     s = open(f, encoding="utf-8").read()
-    if "nav-v2" in s or '<nav class="top">' not in s: continue
-    open(f, "w", encoding="utf-8").write(pat.sub(lambda m: NAV, s, count=1)); n += 1
+    if '<nav class="top' not in s: continue
+    t = pat.sub(lambda m: NAV, s, count=1)
+    if t != s: open(f, "w", encoding="utf-8").write(t); n += 1
 print("nav updated on", n, "pages")
