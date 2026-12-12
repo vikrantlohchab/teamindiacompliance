@@ -485,7 +485,54 @@
    "Vijayawada",
    "Vishakhapatnam",
    "Warangal"
-  ]
+  ],
+  "piece": {
+   "id": "stone-mines",
+   "name": "Stone mines: piece rates",
+   "note": "Items 1 and 2 are per 2.831 cubic metres (100 cubic feet). Stone breaking is per truck load of 5.662 cubic metres (200 cubic feet).",
+   "rows": [
+    [
+     "Excavation and removal of overburden (50 m lead, 1.5 m lift): soft soil",
+     351,
+     218
+    ],
+    [
+     "Excavation and removal of overburden: soft soil with rock",
+     531,
+     323
+    ],
+    [
+     "Excavation and removal of overburden: rock",
+     703,
+     428
+    ],
+    [
+     "Removal and stacking of rejected stones (50 m lead, 1.5 m lift)",
+     283,
+     174
+    ],
+    [
+     "Stone breaking or crushing: 1.0 inch to 1.5 inches",
+     2171,
+     1297
+    ],
+    [
+     "Stone breaking or crushing: above 1.5 inches to 3.0 inches",
+     1857,
+     1109
+    ],
+    [
+     "Stone breaking or crushing: above 3.0 inches to 5.0 inches",
+     1088,
+     654
+    ],
+    [
+     "Stone breaking or crushing: above 5.0 inches",
+     893,
+     539
+    ]
+   ]
+  }
  },
  "states": {
   "delhi": {
@@ -495,6 +542,75 @@
    "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da15april2025.pdf",
    "notification": "Order F.No.(142)/02/MW/VII/Part file/211-241 dated 15 April 2025 (dearness allowance for 1 April 2025, CPI-IW 413.42)",
    "note": "Delhi revises dearness allowance on 1 April and 1 October, based on six-monthly CPI-IW averages. The latest order published on the Delhi Labour Department website when we last checked is the one above. Check labour.delhi.gov.in for any newer order before applying a figure.",
+   "tables": [
+    {
+     "name": "Unskilled, semi-skilled and skilled (all scheduled employments)",
+     "head": [
+      "Category",
+      "Rate on 1 Oct 2024 (₹/month)",
+      "DA from 1 Apr 2025 (₹/month)",
+      "From 1 Apr 2025 (₹/month)",
+      "From 1 Apr 2025 (₹/day)"
+     ],
+     "rows": [
+      [
+       "Unskilled",
+       18066,
+       390,
+       18456,
+       710
+      ],
+      [
+       "Semi-skilled",
+       19929,
+       442,
+       20371,
+       784
+      ],
+      [
+       "Skilled",
+       21917,
+       494,
+       22411,
+       862
+      ]
+     ]
+    },
+    {
+     "name": "Clerical and supervisory staff (all scheduled employments)",
+     "head": [
+      "Category",
+      "Rate on 1 Oct 2024 (₹/month)",
+      "DA from 1 Apr 2025 (₹/month)",
+      "From 1 Apr 2025 (₹/month)",
+      "From 1 Apr 2025 (₹/day)"
+     ],
+     "rows": [
+      [
+       "Non-matriculates",
+       19929,
+       442,
+       20371,
+       784
+      ],
+      [
+       "Matriculates but not graduates",
+       21917,
+       494,
+       22411,
+       862
+      ],
+      [
+       "Graduates and above",
+       23836,
+       520,
+       24356,
+       937
+      ]
+     ]
+    }
+   ],
+   "authority": "Office of the Commissioner (Labour), Government of NCT of Delhi",
    "checks": [
     {
      "label": "Unskilled",
@@ -529,6 +645,39 @@
    "source": "https://storage.hrylabour.gov.in/uploads/labour_laws/Y2026/Oct/W1/D05/1791186016.pdf",
    "notification": "Notification dated 9 April 2026 fixing minimum rates of wages (effective 1 April 2026)",
    "note": "These figures are as consistently reported in published summaries of the 9 April 2026 notification. The official Labour Commissioner circular above confirms the notification exists and must be implemented in all establishments, including petty establishments, but we have not yet attached the gazette copy with the rate table. Confirm with the Haryana Labour Department before relying on a figure.",
+   "tables": [
+    {
+     "name": "Minimum rates of wages",
+     "head": [
+      "Category",
+      "₹ per month",
+      "₹ per day"
+     ],
+     "rows": [
+      [
+       "Unskilled",
+       "15,220.71",
+       "585.41"
+      ],
+      [
+       "Semi-skilled",
+       "16,780.74",
+       "645.41"
+      ],
+      [
+       "Skilled",
+       "18,500.81",
+       "711.56"
+      ],
+      [
+       "Highly skilled",
+       "19,425.85",
+       "747.14"
+      ]
+     ]
+    }
+   ],
+   "authority": "Labour Department, Government of Haryana",
    "checks": [
     {
      "label": "Unskilled",
@@ -555,6 +704,8 @@
    "source": "http://uplabour.gov.in/LC/DynamicPages/Go.aspx",
    "notification": "Notification reported as No. 374/36-2-2026-2041256 dated 17 April 2026, revising minimum wages from 1 April 2026",
    "note": "Published summaries disagree on how the rates are tiered by district, and we could not open the official notification to confirm the category-wise rates. We are therefore not publishing UP figures yet. Please check the UP Labour Department site for the notification that applies to your district.",
+   "tables": [],
+   "authority": "Labour Department, Government of Uttar Pradesh",
    "checks": []
   }
  }

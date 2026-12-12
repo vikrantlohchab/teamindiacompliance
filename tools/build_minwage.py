@@ -29,7 +29,7 @@ def faq_ld(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 def faq_html(faqs): return "".join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{esc(q)}</summary><div class="ans">{esc(a)}</div></details>' for i, (q, a) in enumerate(faqs))
 
-def page(title, desc, path, crumbs, h1, lead, main, extra_head="", extra_body=""):
+def page(title, desc, path, crumbs, h1, lead, main, extra_head="", extra_body="", wide=False):
     ch = " › ".join(f'<a href="{u}">{n}</a>' for n, u in crumbs[:-1]) + f" › <span>{crumbs[-1][0]}</span>"
     lds = crumbs_ld(crumbs)
     side = f"""<aside class="side">
@@ -75,12 +75,7 @@ def page(title, desc, path, crumbs, h1, lead, main, extra_head="", extra_body=""
   </section>
 
   <section class="section">
-    <div class="container page-grid">
-      <div class="prose">
-{main}
-      </div>
-      {side}
-    </div>
+    {('<div class="container"><div class="prose">' + chr(10) + main + chr(10) + '</div></div>') if wide else ('<div class="container page-grid"><div class="prose">' + chr(10) + main + chr(10) + '</div>' + side + '</div>')}
   </section>
 
   {FOOTER}
@@ -153,9 +148,9 @@ FAQ = {
 # ---------- data/minimum-wages.json (for the rate checker) ----------
 data = {"verified": VERIFIED, "daysPerMonth": DAYS,
         "central": {"effective": CENTRAL["effective"], "source": CENTRAL["source"], "notification": CENTRAL["notification"], "groups": CENTRAL["groups"],
-                    "areaA": CENTRAL["areaA"], "areaB": CENTRAL["areaB"]},
+                    "areaA": CENTRAL["areaA"], "areaB": CENTRAL["areaB"], "piece": CENTRAL["piece"]},
         "states": {j["slug"]: {"name": j["name"], "effective": j["effective"], "status": j["status"], "source": j["source"], "notification": j["notification"],
-                               "note": j["note"], "checks": [{"label": l, "monthly": m} for l, m in j["checks"]]} for j in (DELHI, HARYANA, UP)}}
+                               "note": j["note"], "tables": j["tables"], "authority": j["authority"], "checks": [{"label": l, "monthly": m} for l, m in j["checks"]]} for j in (DELHI, HARYANA, UP)}}
 write("data/minimum-wages.json", json.dumps(data, ensure_ascii=False, indent=1))
 
 URLS = []
@@ -188,9 +183,9 @@ hub_main = f"""<div id="mw" class="mw-tool" aria-live="polite">
       <p class="mw-note">Every figure comes from a government notification linked on its page, with a last-verified date. Where we could not confirm a figure from the official document, we say so.</p>"""
 write("minimum-wages/index.html", page("Minimum Wages in India: Rate Checker for Delhi, Haryana and Central | TeamIndia Compliance",
       "Check minimum wage rates for Delhi, Haryana and the central sphere, with sources and last-verified dates. Free rate checker and wage comparison.",
-      "/minimum-wages/", [("Home", "/"), ("Minimum Wages", "/minimum-wages/")], "Minimum Wages in India: Rate Checker",
-      "Pick a jurisdiction, employment and category to see the minimum wage, and check whether your wages meet it.", hub_main,
-      "", '\n<script src="/minwage.js" defer></script>'))
+      "/minimum-wages/", [("Home", "/"), ("Minimum Wages", "/minimum-wages/")], "Minimum Wages by State",
+      "Select a state to see the minimum wages for every category in one table, then check whether your wages meet them.", hub_main,
+      "", '\n<script src="/minwage.js" defer></script>', wide=True))
 URLS.append("/minimum-wages/")
 
 # ---------- CSS ----------
