@@ -9,12 +9,12 @@
   var num = function (n) { return Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 }); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var $ = function (id) { return root.querySelector("#" + id); };
-  var JUR = [["central", "Central"], ["delhi", "Delhi"], ["haryana", "Haryana"], ["uttar-pradesh", "Uttar Pradesh"]];
+  var JUR = [["central", "Central"]];
   function push(ev, d) { try { window.dataLayer = window.dataLayer || []; var o = { event: ev }; for (var k in d) o[k] = d[k]; window.dataLayer.push(o); if (window.gtag) window.gtag("event", ev, d || {}); } catch (e) {} }
   function short(n) { return n.split(" (")[0].replace(/^Construction or maintenance.*$/, "Construction & buildings"); }
   function opts(list, sel) { return list.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === sel ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join(""); }
 
-  fetch("/data/minimum-wages.json").then(function (r) { return r.json(); }).then(function (d) { D = d; build(); })
+  fetch("/data/minimum-wages.json").then(function (r) { return r.json(); }).then(function (d) { D = d; JUR = [["central", "Central"]].concat(Object.keys(d.states).map(function (k) { return [k, d.states[k].name]; })); build(); })
     .catch(function () { root.innerHTML = "<p>Sorry, the minimum wage tables could not load. Please open one of the state pages below.</p>"; });
 
   function build() {
@@ -47,7 +47,7 @@
   function short1(e) { return e.replace(/^(\d+) (\w+) (\d{4}).*$/, function (m, d, mo, y) { var n = +d, sfx = (n % 10 === 1 && n !== 11) ? "st" : (n % 10 === 2 && n !== 12) ? "nd" : (n % 10 === 3 && n !== 13) ? "rd" : "th"; return n + sfx + " " + mo.slice(0, 3) + ", " + y; }); }
   function fillSelects() {
     var j = $("mw-j").value;
-    $("mw-emp").innerHTML = j === "central" ? D.central.groups.map(function (g, i) { return '<option value="' + i + '">' + esc(short(g.name)) + "</option>"; }).join("") + '<option value="piece">Stone mines (piece rates)</option>' : '<option value="all">All scheduled employments</option>';
+    $("mw-emp").innerHTML = j === "central" ? D.central.groups.map(function (g, i) { return '<option value="' + i + '">' + esc(short(g.name)) + "</option>"; }).join("") + '<option value="piece">Stone mines (piece rates)</option>' : '<option value="all">' + esc(D.states[j].employment) + "</option>";
     $("mw-emp").disabled = j !== "central";
     $("mw-per").innerHTML = opts(periods(j), "cur"); $("mw-per").disabled = periods(j).length < 2;
   }
@@ -68,24 +68,13 @@
         g.rows.forEach(function (r) { r.cells.forEach(function (c, ci) { rows.push({ cat: r.label, zone: g.columns[ci], basic: c.b, vda: c.v, daily: c.t, monthly: c.t * D.daysPerMonth, hourly: c.t / 8, cmp: r.label + ", " + g.columns[ci] }); }); });
       }
     } else {
-      var s = D.states[j]; info = s; title = "All scheduled employments"; eff = s.effective;
-      if (s.status !== "pending") {
-        if (per === "cur") {
-          if (j === "delhi") {
-            cols = [C("cat", "Skill category"), C("prev", "Rate on 1 Oct 2024 (₹/month)", { num: 1, fmt: inr }), C("da", "DA from 1 Apr 2025 (₹/month)", { num: 1, fmt: inr }), C("monthly", "Minimum wage (₹/month)", { num: 1, fmt: inr }), C("daily", "Per day (₹)", { num: 1, fmt: inr }), C("hourly", "Hourly (÷ 208)", { num: 1, fmt: inr })];
-            s.tables.forEach(function (t) { t.rows.forEach(function (r) { rows.push({ cat: r[0], prev: r[1], da: r[2], monthly: r[3], daily: r[4], hourly: r[3] / HOURS }); }); });
-          } else {
-            cols = [C("cat", "Skill category"), C("monthly", "Minimum wage (₹/month)", { num: 1, fmt: inr }), C("daily", "Per day (₹)", { num: 1, fmt: inr }), C("hourly", "Hourly (÷ 208)", { num: 1, fmt: inr })];
-            s.tables[0].rows.forEach(function (r) { var m = parseFloat(String(r[1]).replace(/,/g, "")), d = parseFloat(String(r[2]).replace(/,/g, "")); rows.push({ cat: r[0], monthly: m, daily: d, hourly: m / HOURS }); });
-          }
-        } else {
-          var ep = (s.earlier || []).filter(function (x) { return x.id === per; })[0]; eff = ep.effective; info = { notification: ep.note, source: s.source, effective: ep.effective, status: "official" };
-          cols = [C("cat", "Skill category"), C("monthly", "Minimum wage (₹/month)", { num: 1, fmt: inr }), C("hourly", "Hourly (÷ 208)", { num: 1, fmt: inr })];
-          ep.rows.forEach(function (r) { rows.push({ cat: r[0], monthly: r[1], hourly: r[1] / HOURS }); });
-        }
-      }
+      var st0 = D.states[j]; info = st0; title = st0.employment; eff = st0.effective;
+      var src = st0;
+      if (per !== "cur") { src = (st0.earlier || []).filter(function (x) { return x.id === per; })[0]; eff = src.effective; info = { notification: src.note, source: st0.source, effective: src.effective, status: "official" }; }
+      cols = src.cols.map(function (c) { return C(c.key, c.label, { num: c.type !== "text", fmt: c.type === "inr" ? inr : null }); });
+      src.rows.forEach(function (r) { var o = {}; for (var k2 in r) o[k2] = r[k2]; o.cmp = r.cat + (r.zone ? ", " + r.zone : ""); rows.push(o); });
     }
-    rows.forEach(function (r) { if (r.monthly !== undefined && !r.cmp) r.cmp = r.cat; });
+    rows.forEach(function (r) { if (!r.cmp) r.cmp = r.cat; });
     return { j: j, cols: cols || [], rows: rows, title: title, eff: eff, info: info };
   }
 
@@ -101,19 +90,19 @@
   function render() {
     var wrap = $("mw-wrap"), q = $("mw-q").value.trim().toLowerCase();
     if (!model.cols.length) {
-      var s = D.states[model.j];
+      var s = D.states[model.j] || { name: "", note: "", source: "#" };
       wrap.innerHTML = '<div class="mw-pending"><strong>' + esc(s.name) + ": rates are not published here yet.</strong><p>" + esc(s.note) + '</p><p><a href="' + esc(s.source) + '" target="_blank" rel="noopener">Official Labour Department site ↗</a></p></div>';
       $("mw-count").textContent = ""; $("mw-pager").innerHTML = ""; return;
     }
-    var rows = model.rows.filter(function (r) { return !q || model.cols.some(function (c) { return String(r[c.key]).toLowerCase().indexOf(q) > -1; }); });
-    if (st.key) rows.sort(function (a, b) { var x = a[st.key], y = b[st.key]; return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * st.dir; });
+    var rows = model.rows.filter(function (r) { return !q || model.cols.some(function (c) { return String(r[c.key] == null ? "" : r[c.key]).toLowerCase().indexOf(q) > -1; }); });
+    if (st.key) rows.sort(function (a, b) { var x = a[st.key], y = b[st.key]; if (x == null) x = -1; if (y == null) y = -1; return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * st.dir; });
     var total = rows.length, pages = Math.max(1, Math.ceil(total / st.size)); if (st.page > pages) st.page = pages;
     var from = (st.page - 1) * st.size, view = rows.slice(from, from + st.size);
     wrap.innerHTML = "<table><thead><tr>" + model.cols.map(function (c) {
       var on = st.key === c.key, sort = on ? (st.dir > 0 ? "ascending" : "descending") : "none";
       return '<th class="sortable' + (c.num ? " n" : "") + '" scope="col" aria-sort="' + sort + '"><button type="button" data-k="' + c.key + '">' + esc(c.label) + '<i class="' + (on ? (st.dir > 0 ? "up" : "down") : "") + '"></i></button></th>';
     }).join("") + "</tr></thead><tbody>" + (view.length ? view.map(function (r) {
-      return "<tr>" + model.cols.map(function (c, i) { var v = r[c.key]; return '<td class="' + (c.num ? "n" : "") + '">' + (c.fmt ? "<b>" + c.fmt(v) + "</b>" : (typeof v === "number" ? num(v) : esc(v))) + "</td>"; }).join("") + "</tr>";
+      return "<tr>" + model.cols.map(function (c, i) { var v = r[c.key]; return '<td class="' + (c.num ? "n" : "") + '">' + (v == null ? "—" : c.fmt ? "<b>" + c.fmt(v) + "</b>" : (typeof v === "number" ? num(v) : esc(v))) + "</td>"; }).join("") + "</tr>";
     }).join("") : '<tr><td colspan="' + model.cols.length + '">No category matches your search.</td></tr>') + "</tbody></table>";
     $("mw-count").textContent = total ? "Showing " + (from + 1) + " to " + (from + view.length) + " of " + total + " wages" : "Showing 0 wages";
     var pg = '<button type="button" data-p="' + (st.page - 1) + '"' + (st.page === 1 ? " disabled" : "") + ">Previous</button>";
@@ -125,7 +114,7 @@
   }
 
   function drawCheck() {
-    var el = $("mw-check"), list = model.rows.filter(function (r) { return r.monthly !== undefined; });
+    var el = $("mw-check"), list = model.rows.filter(function (r) { return r.monthly != null; });
     if (!list.length) { el.innerHTML = ""; return; }
     el.innerHTML = '<div class="mw-check-card"><h3>Check your wage</h3><div class="mw-bar2"><label>Compare with<select id="mw-cmp">' + list.map(function (r, i) { return '<option value="' + i + '">' + esc(r.cmp) + " (" + inr(r.monthly) + " / month)</option>"; }).join("") + "</select></label>" +
       '<label>Total monthly wage you pay (basic + dearness allowance, ₹)<input id="mw-wage" type="number" min="0" inputmode="numeric" placeholder="e.g. 18000"></label></div><div id="mw-verdict" role="status"></div></div>';

@@ -534,6 +534,14 @@
    ]
   }
  },
+ "order": [
+  "central",
+  "delhi",
+  "haryana",
+  "uttar-pradesh",
+  "punjab",
+  "uttarakhand"
+ ],
  "states": {
   "delhi": {
    "name": "Delhi",
@@ -542,133 +550,145 @@
    "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da15april2025.pdf",
    "notification": "Order F.No.(142)/02/MW/VII/Part file/211-241 dated 15 April 2025 (dearness allowance for 1 April 2025, CPI-IW 413.42)",
    "note": "Delhi revises dearness allowance on 1 April and 1 October, based on six-monthly CPI-IW averages. The latest order published on the Delhi Labour Department website when we last checked is the one above. Check labour.delhi.gov.in for any newer order before applying a figure.",
-   "tables": [
+   "authority": "Office of the Commissioner (Labour), Government of NCT of Delhi",
+   "employment": "All scheduled employments",
+   "cols": [
     {
-     "name": "Unskilled, semi-skilled and skilled (all scheduled employments)",
-     "head": [
-      "Category",
-      "Rate on 1 Oct 2024 (₹/month)",
-      "DA from 1 Apr 2025 (₹/month)",
-      "From 1 Apr 2025 (₹/month)",
-      "From 1 Apr 2025 (₹/day)"
-     ],
-     "rows": [
-      [
-       "Unskilled",
-       18066,
-       390,
-       18456,
-       710
-      ],
-      [
-       "Semi-skilled",
-       19929,
-       442,
-       20371,
-       784
-      ],
-      [
-       "Skilled",
-       21917,
-       494,
-       22411,
-       862
-      ]
-     ]
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
     },
     {
-     "name": "Clerical and supervisory staff (all scheduled employments)",
-     "head": [
-      "Category",
-      "Rate on 1 Oct 2024 (₹/month)",
-      "DA from 1 Apr 2025 (₹/month)",
-      "From 1 Apr 2025 (₹/month)",
-      "From 1 Apr 2025 (₹/day)"
-     ],
-     "rows": [
-      [
-       "Non-matriculates",
-       19929,
-       442,
-       20371,
-       784
-      ],
-      [
-       "Matriculates but not graduates",
-       21917,
-       494,
-       22411,
-       862
-      ],
-      [
-       "Graduates and above",
-       23836,
-       520,
-       24356,
-       937
-      ]
-     ]
+     "key": "prev",
+     "label": "Rate on 1 Oct 2024 (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "da",
+     "label": "DA from 1 Apr 2025 (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "monthly",
+     "label": "Minimum wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "daily",
+     "label": "Per day (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
     }
    ],
-   "authority": "Office of the Commissioner (Labour), Government of NCT of Delhi",
+   "rows": [
+    {
+     "cat": "Unskilled",
+     "prev": 18066,
+     "da": 390,
+     "monthly": 18456,
+     "daily": 710,
+     "hourly": 88.73
+    },
+    {
+     "cat": "Semi-skilled",
+     "prev": 19929,
+     "da": 442,
+     "monthly": 20371,
+     "daily": 784,
+     "hourly": 97.94
+    },
+    {
+     "cat": "Skilled",
+     "prev": 21917,
+     "da": 494,
+     "monthly": 22411,
+     "daily": 862,
+     "hourly": 107.75
+    },
+    {
+     "cat": "Clerical: non-matriculates",
+     "prev": 19929,
+     "da": 442,
+     "monthly": 20371,
+     "daily": 784,
+     "hourly": 97.94
+    },
+    {
+     "cat": "Clerical: matriculates but not graduates",
+     "prev": 21917,
+     "da": 494,
+     "monthly": 22411,
+     "daily": 862,
+     "hourly": 107.75
+    },
+    {
+     "cat": "Clerical: graduates and above",
+     "prev": 23836,
+     "da": 520,
+     "monthly": 24356,
+     "daily": 937,
+     "hourly": 117.1
+    }
+   ],
    "earlier": [
     {
      "id": "2024-10-01",
      "label": "1st Oct, 2024",
      "effective": "1 October 2024",
      "note": "Rates in force before the 1 April 2025 dearness allowance, as shown in the Delhi Labour Commissioner's order dated 15 April 2025.",
+     "cols": [
+      {
+       "key": "cat",
+       "label": "Skill category",
+       "type": "text"
+      },
+      {
+       "key": "monthly",
+       "label": "Minimum wage (₹/month)",
+       "type": "inr"
+      },
+      {
+       "key": "hourly",
+       "label": "Hourly (÷ 208)",
+       "type": "inr"
+      }
+     ],
      "rows": [
-      [
-       "Unskilled",
-       18066
-      ],
-      [
-       "Semi-skilled",
-       19929
-      ],
-      [
-       "Skilled",
-       21917
-      ],
-      [
-       "Non-matriculates",
-       19929
-      ],
-      [
-       "Matriculates but not graduates",
-       21917
-      ],
-      [
-       "Graduates and above",
-       23836
-      ]
+      {
+       "cat": "Unskilled",
+       "monthly": 18066,
+       "hourly": 86.86
+      },
+      {
+       "cat": "Semi-skilled",
+       "monthly": 19929,
+       "hourly": 95.81
+      },
+      {
+       "cat": "Skilled",
+       "monthly": 21917,
+       "hourly": 105.37
+      },
+      {
+       "cat": "Clerical: non-matriculates",
+       "monthly": 19929,
+       "hourly": 95.81
+      },
+      {
+       "cat": "Clerical: matriculates but not graduates",
+       "monthly": 21917,
+       "hourly": 105.37
+      },
+      {
+       "cat": "Clerical: graduates and above",
+       "monthly": 23836,
+       "hourly": 114.6
+      }
      ]
-    }
-   ],
-   "checks": [
-    {
-     "label": "Unskilled",
-     "monthly": 18456
-    },
-    {
-     "label": "Semi-skilled",
-     "monthly": 20371
-    },
-    {
-     "label": "Skilled",
-     "monthly": 22411
-    },
-    {
-     "label": "Clerical: non-matriculates",
-     "monthly": 20371
-    },
-    {
-     "label": "Clerical: matriculates",
-     "monthly": 22411
-    },
-    {
-     "label": "Clerical: graduates and above",
-     "monthly": 24356
     }
    ]
   },
@@ -679,70 +699,337 @@
    "source": "https://storage.hrylabour.gov.in/uploads/labour_laws/Y2026/Oct/W1/D05/1791186016.pdf",
    "notification": "Notification dated 9 April 2026 fixing minimum rates of wages (effective 1 April 2026)",
    "note": "These figures are as consistently reported in published summaries of the 9 April 2026 notification. The official Labour Commissioner circular above confirms the notification exists and must be implemented in all establishments, including petty establishments, but we have not yet attached the gazette copy with the rate table. Confirm with the Haryana Labour Department before relying on a figure.",
-   "tables": [
+   "authority": "Labour Department, Government of Haryana",
+   "employment": "All scheduled employments",
+   "cols": [
     {
-     "name": "Minimum rates of wages",
-     "head": [
-      "Category",
-      "₹ per month",
-      "₹ per day"
-     ],
-     "rows": [
-      [
-       "Unskilled",
-       "15,220.71",
-       "585.41"
-      ],
-      [
-       "Semi-skilled",
-       "16,780.74",
-       "645.41"
-      ],
-      [
-       "Skilled",
-       "18,500.81",
-       "711.56"
-      ],
-      [
-       "Highly skilled",
-       "19,425.85",
-       "747.14"
-      ]
-     ]
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
+    },
+    {
+     "key": "monthly",
+     "label": "Minimum wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "daily",
+     "label": "Per day (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
     }
    ],
-   "authority": "Labour Department, Government of Haryana",
-   "earlier": [],
-   "checks": [
+   "rows": [
     {
-     "label": "Unskilled",
-     "monthly": 15220.71
+     "cat": "Unskilled",
+     "monthly": 15220.71,
+     "daily": 585.41,
+     "hourly": 73.18
     },
     {
-     "label": "Semi-skilled",
-     "monthly": 16780.74
+     "cat": "Semi-skilled",
+     "monthly": 16780.74,
+     "daily": 645.41,
+     "hourly": 80.68
     },
     {
-     "label": "Skilled",
-     "monthly": 18500.81
+     "cat": "Skilled",
+     "monthly": 18500.81,
+     "daily": 711.56,
+     "hourly": 88.95
     },
     {
-     "label": "Highly skilled",
-     "monthly": 19425.85
+     "cat": "Highly skilled",
+     "monthly": 19425.85,
+     "daily": 747.14,
+     "hourly": 93.39
     }
-   ]
+   ],
+   "earlier": []
   },
   "uttar-pradesh": {
    "name": "Uttar Pradesh",
-   "effective": "1 April 2026 (reported)",
-   "status": "pending",
-   "source": "http://uplabour.gov.in/LC/DynamicPages/Go.aspx",
-   "notification": "Notification reported as No. 374/36-2-2026-2041256 dated 17 April 2026, revising minimum wages from 1 April 2026",
-   "note": "Published summaries disagree on how the rates are tiered by district, and we could not open the official notification to confirm the category-wise rates. We are therefore not publishing UP figures yet. Please check the UP Labour Department site for the notification that applies to your district.",
-   "tables": [],
-   "authority": "Labour Department, Government of Uttar Pradesh",
-   "earlier": [],
-   "checks": []
+   "effective": "1 April 2026",
+   "status": "official",
+   "source": "https://uplabour.gov.in/MediaGallery/Circulars/document-34.pdf",
+   "notification": "Notification No. 374/36-2-2026-2041256 dated 17 April 2026: interim minimum wages from 1 April 2026, superseding Labour Commissioner's order No. 1477-84 (M.W.)/15 dated 25 March 2026",
+   "note": "This is an interim-relief order issued after the labour unrest in Noida and Greater Noida. It applies to workers in employments where minimum wages are fixed under the Minimum Wages Act, 1948, and fixes three district categories: Category I (Gautam Buddha Nagar and Ghaziabad), Category II (all other districts with a Nagar Nigam) and Category III (all remaining districts). The Uttar Pradesh Code on Wages Rules, 2026 were still being notified when the order was issued. UP also publishes VDA rates for individual scheduled employments on its Labour Department website.",
+   "authority": "Labour Department (Shram Anubhag-2), Government of Uttar Pradesh",
+   "employment": "Scheduled employments (interim relief)",
+   "cols": [
+    {
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
+    },
+    {
+     "key": "zone",
+     "label": "District category",
+     "type": "text"
+    },
+    {
+     "key": "basic",
+     "label": "Basic wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "vda",
+     "label": "VDA (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "monthly",
+     "label": "Minimum wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
+    }
+   ],
+   "rows": [
+    {
+     "cat": "Unskilled",
+     "zone": "Category I: Gautam Buddha Nagar and Ghaziabad",
+     "basic": 12885,
+     "vda": 805,
+     "monthly": 13690,
+     "hourly": 65.82
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Category I: Gautam Buddha Nagar and Ghaziabad",
+     "basic": 14173,
+     "vda": 886,
+     "monthly": 15059,
+     "hourly": 72.4
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Category I: Gautam Buddha Nagar and Ghaziabad",
+     "basic": 15876,
+     "vda": 992,
+     "monthly": 16868,
+     "hourly": 81.1
+    },
+    {
+     "cat": "Unskilled",
+     "zone": "Category II: districts with a Nagar Nigam",
+     "basic": 12241,
+     "vda": 765,
+     "monthly": 13006,
+     "hourly": 62.53
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Category II: districts with a Nagar Nigam",
+     "basic": 13464,
+     "vda": 842,
+     "monthly": 14306,
+     "hourly": 68.78
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Category II: districts with a Nagar Nigam",
+     "basic": 15082,
+     "vda": 943,
+     "monthly": 16025,
+     "hourly": 77.04
+    },
+    {
+     "cat": "Unskilled",
+     "zone": "Category III: all other districts",
+     "basic": 11629,
+     "vda": 727,
+     "monthly": 12356,
+     "hourly": 59.4
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Category III: all other districts",
+     "basic": 12791,
+     "vda": 799,
+     "monthly": 13590,
+     "hourly": 65.34
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Category III: all other districts",
+     "basic": 14328,
+     "vda": 896,
+     "monthly": 15224,
+     "hourly": 73.19
+    }
+   ],
+   "earlier": []
+  },
+  "punjab": {
+   "name": "Punjab",
+   "effective": "1 May 2026",
+   "status": "official",
+   "source": "https://pblabour.gov.in/pbLabourStaticSiteAdmin/uploads/8ec9bd9d-aecf-4bf6-b9bf-672b2970adad_Basic%20Minimum%20rates%20of%20wages.pdf",
+   "notification": "Notification No. Labour-LabOMIWA/1/2021-4L (260032)/166 dated 1 May 2026, Punjab Government Gazette (Extraordinary), under section 8(3) of the Code on Wages, 2019",
+   "note": "These are basic minimum rates under the Code on Wages, 2019. The notification says they must not be split into allowances by the employer, and that the rise or fall of the consumer price index is to be neutralised in full on a pro rata basis as the Code and its rules provide. The daily rate is the monthly rate divided by 26. Attached agricultural labour (unskilled, with meals) is fixed at ₹90,973.28 per year. Rates for brick kilns are notified separately.",
+   "authority": "Labour Department (Labour Branch), Government of Punjab",
+   "employment": "All employments",
+   "cols": [
+    {
+     "key": "group",
+     "label": "Group",
+     "type": "text"
+    },
+    {
+     "key": "cat",
+     "label": "Category",
+     "type": "text"
+    },
+    {
+     "key": "monthly",
+     "label": "Minimum wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "daily",
+     "label": "Per day (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Per hour (₹)",
+     "type": "inr"
+    }
+   ],
+   "rows": [
+    {
+     "group": "Workers",
+     "cat": "Unskilled",
+     "monthly": 13486,
+     "daily": 518.69,
+     "hourly": 64.83
+    },
+    {
+     "group": "Workers",
+     "cat": "Semi-skilled",
+     "monthly": 14383,
+     "daily": 553.19,
+     "hourly": 69.14
+    },
+    {
+     "group": "Workers",
+     "cat": "Skilled",
+     "monthly": 15414,
+     "daily": 592.84,
+     "hourly": 74.1
+    },
+    {
+     "group": "Workers",
+     "cat": "Highly skilled",
+     "monthly": 16601,
+     "daily": 638.5,
+     "hourly": 79.81
+    },
+    {
+     "group": "Staff",
+     "cat": "Staff category A (post-graduate or professional degree)",
+     "monthly": 19431,
+     "daily": 747.34,
+     "hourly": 93.41
+    },
+    {
+     "group": "Staff",
+     "cat": "Staff category B (graduate or supervisory staff)",
+     "monthly": 17510,
+     "daily": 673.46,
+     "hourly": 84.18
+    },
+    {
+     "group": "Staff",
+     "cat": "Staff category C (above matriculate, not graduate)",
+     "monthly": 15786,
+     "daily": 607.15,
+     "hourly": 75.89
+    },
+    {
+     "group": "Staff",
+     "cat": "Staff category D (Class-IV, casual or contract)",
+     "monthly": 14406,
+     "daily": 554.07,
+     "hourly": 69.25
+    },
+    {
+     "group": "Agriculture",
+     "cat": "Other agriculture labour, with meals",
+     "monthly": null,
+     "daily": 486.588,
+     "hourly": null
+    },
+    {
+     "group": "Agriculture",
+     "cat": "Other agriculture labour, without meals",
+     "monthly": null,
+     "daily": 540.983,
+     "hourly": null
+    }
+   ],
+   "earlier": []
+  },
+  "uttarakhand": {
+   "name": "Uttarakhand",
+   "effective": "1 April 2026",
+   "status": "official",
+   "source": "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2026/05/202605021122219431.pdf",
+   "notification": "Order No. 391604/VIII-1/26-228(Shram)/2001 dated 29 April 2026: interim minimum wages from 1 April 2026 for engineering units and industries employing 50 or more workers",
+   "note": "This order sets interim-relief minimum wages, adjusted with dearness allowance, only for engineering units and industries employing 50 or more workers in Uttarakhand, effective 1 April 2026 and until further orders. It supersedes earlier notifications for these units. Rates for other scheduled employments are set by separate notifications on the Uttarakhand Labour Department website.",
+   "authority": "Labour Department (Shram Anubhag), Government of Uttarakhand",
+   "employment": "Engineering units (50+ workers), interim relief",
+   "cols": [
+    {
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
+    },
+    {
+     "key": "scope",
+     "label": "Applies to",
+     "type": "text"
+    },
+    {
+     "key": "monthly",
+     "label": "Basic wage with DA (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
+    }
+   ],
+   "rows": [
+    {
+     "cat": "Unskilled",
+     "scope": "Engineering units and industries with 50 or more workers",
+     "monthly": 13800,
+     "hourly": 66.35
+    },
+    {
+     "cat": "Semi-skilled",
+     "scope": "Engineering units and industries with 50 or more workers",
+     "monthly": 15000,
+     "hourly": 72.12
+    },
+    {
+     "cat": "Skilled",
+     "scope": "Engineering units and industries with 50 or more workers",
+     "monthly": 16900,
+     "hourly": 81.25
+    }
+   ],
+   "earlier": []
   }
  }
 }

@@ -65,50 +65,76 @@ CENTRAL = {
             "Vishakhapatnam", "Warangal"],
 }
 
+HOURS = 26 * 8   # monthly figure divided by 26 days x 8 hours
+
+def hr(m): return round(m / HOURS, 2)
+def col(key, label, typ="inr"): return {"key": key, "label": label, "type": typ}   # typ: text | num | inr
+
 DELHI = {
-  "name": "Delhi", "slug": "delhi", "effective": "1 April 2025",
+  "name": "Delhi", "slug": "delhi", "effective": "1 April 2025", "employment": "All scheduled employments",
   "authority": "Office of the Commissioner (Labour), Government of NCT of Delhi",
   "notification": "Order F.No.(142)/02/MW/VII/Part file/211-241 dated 15 April 2025 (dearness allowance for 1 April 2025, CPI-IW 413.42)",
-  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da15april2025.pdf",
-  "status": "official",
-  "tables": [
-    {"name": "Unskilled, semi-skilled and skilled (all scheduled employments)",
-     "head": ["Category", "Rate on 1 Oct 2024 (₹/month)", "DA from 1 Apr 2025 (₹/month)", "From 1 Apr 2025 (₹/month)", "From 1 Apr 2025 (₹/day)"],
-     "rows": [["Unskilled", 18066, 390, 18456, 710], ["Semi-skilled", 19929, 442, 20371, 784], ["Skilled", 21917, 494, 22411, 862]]},
-    {"name": "Clerical and supervisory staff (all scheduled employments)",
-     "head": ["Category", "Rate on 1 Oct 2024 (₹/month)", "DA from 1 Apr 2025 (₹/month)", "From 1 Apr 2025 (₹/month)", "From 1 Apr 2025 (₹/day)"],
-     "rows": [["Non-matriculates", 19929, 442, 20371, 784], ["Matriculates but not graduates", 21917, 494, 22411, 862], ["Graduates and above", 23836, 520, 24356, 937]]},
-  ],
-  "checks": [("Unskilled", 18456), ("Semi-skilled", 20371), ("Skilled", 22411), ("Clerical: non-matriculates", 20371), ("Clerical: matriculates", 22411), ("Clerical: graduates and above", 24356)],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da15april2025.pdf", "status": "official",
+  "cols": [col("cat", "Skill category", "text"), col("prev", "Rate on 1 Oct 2024 (₹/month)"), col("da", "DA from 1 Apr 2025 (₹/month)"), col("monthly", "Minimum wage (₹/month)"), col("daily", "Per day (₹)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": [dict(cat=c, prev=p, da=d, monthly=m, daily=dy, hourly=hr(m)) for c, p, d, m, dy in [
+      ("Unskilled", 18066, 390, 18456, 710), ("Semi-skilled", 19929, 442, 20371, 784), ("Skilled", 21917, 494, 22411, 862),
+      ("Clerical: non-matriculates", 19929, 442, 20371, 784), ("Clerical: matriculates but not graduates", 21917, 494, 22411, 862), ("Clerical: graduates and above", 23836, 520, 24356, 937)]],
   "earlier": [{"id": "2024-10-01", "label": "1st Oct, 2024", "effective": "1 October 2024",
                "note": "Rates in force before the 1 April 2025 dearness allowance, as shown in the Delhi Labour Commissioner's order dated 15 April 2025.",
-               "rows": [["Unskilled", 18066], ["Semi-skilled", 19929], ["Skilled", 21917], ["Non-matriculates", 19929], ["Matriculates but not graduates", 21917], ["Graduates and above", 23836]]}],
+               "cols": [col("cat", "Skill category", "text"), col("monthly", "Minimum wage (₹/month)"), col("hourly", "Hourly (÷ 208)")],
+               "rows": [dict(cat=c, monthly=m, hourly=hr(m)) for c, m in [("Unskilled", 18066), ("Semi-skilled", 19929), ("Skilled", 21917), ("Clerical: non-matriculates", 19929), ("Clerical: matriculates but not graduates", 21917), ("Clerical: graduates and above", 23836)]]}],
   "note": "Delhi revises dearness allowance on 1 April and 1 October, based on six-monthly CPI-IW averages. The latest order published on the Delhi Labour Department website when we last checked is the one above. Check labour.delhi.gov.in for any newer order before applying a figure.",
 }
 
 HARYANA = {
-  "name": "Haryana", "slug": "haryana", "effective": "1 April 2026",
+  "name": "Haryana", "slug": "haryana", "effective": "1 April 2026", "employment": "All scheduled employments",
   "authority": "Labour Department, Government of Haryana",
   "notification": "Notification dated 9 April 2026 fixing minimum rates of wages (effective 1 April 2026)",
   "source": "https://storage.hrylabour.gov.in/uploads/labour_laws/Y2026/Oct/W1/D05/1791186016.pdf",
   "sourceLabel": "Labour Commissioner Haryana, circular dated 5 October 2026 (confirms the 9 April 2026 notification and directs its implementation)",
   "status": "reported",
-  "tables": [
-    {"name": "Minimum rates of wages", "head": ["Category", "₹ per month", "₹ per day"],
-     "rows": [["Unskilled", "15,220.71", "585.41"], ["Semi-skilled", "16,780.74", "645.41"], ["Skilled", "18,500.81", "711.56"], ["Highly skilled", "19,425.85", "747.14"]]},
-  ],
-  "checks": [("Unskilled", 15220.71), ("Semi-skilled", 16780.74), ("Skilled", 18500.81), ("Highly skilled", 19425.85)],
+  "cols": [col("cat", "Skill category", "text"), col("monthly", "Minimum wage (₹/month)"), col("daily", "Per day (₹)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": [dict(cat=c, monthly=m, daily=d, hourly=hr(m)) for c, m, d in [("Unskilled", 15220.71, 585.41), ("Semi-skilled", 16780.74, 645.41), ("Skilled", 18500.81, 711.56), ("Highly skilled", 19425.85, 747.14)]],
   "note": "These figures are as consistently reported in published summaries of the 9 April 2026 notification. The official Labour Commissioner circular above confirms the notification exists and must be implemented in all establishments, including petty establishments, but we have not yet attached the gazette copy with the rate table. Confirm with the Haryana Labour Department before relying on a figure.",
 }
 
 UP = {
-  "name": "Uttar Pradesh", "slug": "uttar-pradesh", "effective": "1 April 2026 (reported)",
-  "authority": "Labour Department, Government of Uttar Pradesh",
-  "notification": "Notification reported as No. 374/36-2-2026-2041256 dated 17 April 2026, revising minimum wages from 1 April 2026",
-  "source": "http://uplabour.gov.in/LC/DynamicPages/Go.aspx",
-  "sourceLabel": "UP Labour Department: government orders",
-  "status": "pending", "tables": [], "checks": [],
-  "note": "Published summaries disagree on how the rates are tiered by district, and we could not open the official notification to confirm the category-wise rates. We are therefore not publishing UP figures yet. Please check the UP Labour Department site for the notification that applies to your district.",
+  "name": "Uttar Pradesh", "slug": "uttar-pradesh", "effective": "1 April 2026", "employment": "Scheduled employments (interim relief)",
+  "authority": "Labour Department (Shram Anubhag-2), Government of Uttar Pradesh",
+  "notification": "Notification No. 374/36-2-2026-2041256 dated 17 April 2026: interim minimum wages from 1 April 2026, superseding Labour Commissioner's order No. 1477-84 (M.W.)/15 dated 25 March 2026",
+  "source": "https://uplabour.gov.in/MediaGallery/Circulars/document-34.pdf", "sourceLabel": "UP Labour Department, official English translation of the notification", "status": "official",
+  "cols": [col("cat", "Skill category", "text"), col("zone", "District category", "text"), col("basic", "Basic wage (₹/month)"), col("vda", "VDA (₹/month)"), col("monthly", "Minimum wage (₹/month)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": [dict(cat=c, zone=z, basic=b, vda=v, monthly=b + v, hourly=hr(b + v)) for z, rs in [
+      ("Category I: Gautam Buddha Nagar and Ghaziabad", [("Unskilled", 12885, 805), ("Semi-skilled", 14173, 886), ("Skilled", 15876, 992)]),
+      ("Category II: districts with a Nagar Nigam", [("Unskilled", 12241, 765), ("Semi-skilled", 13464, 842), ("Skilled", 15082, 943)]),
+      ("Category III: all other districts", [("Unskilled", 11629, 727), ("Semi-skilled", 12791, 799), ("Skilled", 14328, 896)])] for c, b, v in rs],
+  "note": "This is an interim-relief order issued after the labour unrest in Noida and Greater Noida. It applies to workers in employments where minimum wages are fixed under the Minimum Wages Act, 1948, and fixes three district categories: Category I (Gautam Buddha Nagar and Ghaziabad), Category II (all other districts with a Nagar Nigam) and Category III (all remaining districts). The Uttar Pradesh Code on Wages Rules, 2026 were still being notified when the order was issued. UP also publishes VDA rates for individual scheduled employments on its Labour Department website.",
 }
 
-JURIS = [CENTRAL, DELHI, HARYANA, UP]
+PUNJAB = {
+  "name": "Punjab", "slug": "punjab", "effective": "1 May 2026", "employment": "All employments",
+  "authority": "Labour Department (Labour Branch), Government of Punjab",
+  "notification": "Notification No. Labour-LabOMIWA/1/2021-4L (260032)/166 dated 1 May 2026, Punjab Government Gazette (Extraordinary), under section 8(3) of the Code on Wages, 2019",
+  "source": "https://pblabour.gov.in/pbLabourStaticSiteAdmin/uploads/8ec9bd9d-aecf-4bf6-b9bf-672b2970adad_Basic%20Minimum%20rates%20of%20wages.pdf", "sourceLabel": "Punjab Government Gazette, 1 May 2026", "status": "official",
+  "cols": [col("group", "Group", "text"), col("cat", "Category", "text"), col("monthly", "Minimum wage (₹/month)"), col("daily", "Per day (₹)"), col("hourly", "Per hour (₹)")],
+  "rows": [dict(group="Workers", cat=c, monthly=m, daily=d, hourly=h) for c, m, d, h in [("Unskilled", 13486, 518.69, 64.83), ("Semi-skilled", 14383, 553.19, 69.14), ("Skilled", 15414, 592.84, 74.10), ("Highly skilled", 16601, 638.50, 79.81)]]
+          + [dict(group="Staff", cat=c, monthly=m, daily=d, hourly=h) for c, m, d, h in [
+              ("Staff category A (post-graduate or professional degree)", 19431, 747.34, 93.41), ("Staff category B (graduate or supervisory staff)", 17510, 673.46, 84.18),
+              ("Staff category C (above matriculate, not graduate)", 15786, 607.15, 75.89), ("Staff category D (Class-IV, casual or contract)", 14406, 554.07, 69.25)]]
+          + [dict(group="Agriculture", cat="Other agriculture labour, with meals", monthly=None, daily=486.588, hourly=None),
+             dict(group="Agriculture", cat="Other agriculture labour, without meals", monthly=None, daily=540.983, hourly=None)],
+  "note": "These are basic minimum rates under the Code on Wages, 2019. The notification says they must not be split into allowances by the employer, and that the rise or fall of the consumer price index is to be neutralised in full on a pro rata basis as the Code and its rules provide. The daily rate is the monthly rate divided by 26. Attached agricultural labour (unskilled, with meals) is fixed at ₹90,973.28 per year. Rates for brick kilns are notified separately.",
+}
+
+UTTARAKHAND = {
+  "name": "Uttarakhand", "slug": "uttarakhand", "effective": "1 April 2026", "employment": "Engineering units (50+ workers), interim relief",
+  "authority": "Labour Department (Shram Anubhag), Government of Uttarakhand",
+  "notification": "Order No. 391604/VIII-1/26-228(Shram)/2001 dated 29 April 2026: interim minimum wages from 1 April 2026 for engineering units and industries employing 50 or more workers",
+  "source": "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2026/05/202605021122219431.pdf", "sourceLabel": "Uttarakhand Labour Department, Minimum Wages 2026 (order dated 29 April 2026)", "status": "official",
+  "cols": [col("cat", "Skill category", "text"), col("scope", "Applies to", "text"), col("monthly", "Basic wage with DA (₹/month)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": [dict(cat=c, scope="Engineering units and industries with 50 or more workers", monthly=m, hourly=hr(m)) for c, m in [("Unskilled", 13800), ("Semi-skilled", 15000), ("Skilled", 16900)]],
+  "note": "This order sets interim-relief minimum wages, adjusted with dearness allowance, only for engineering units and industries employing 50 or more workers in Uttarakhand, effective 1 April 2026 and until further orders. It supersedes earlier notifications for these units. Rates for other scheduled employments are set by separate notifications on the Uttarakhand Labour Department website.",
+}
+
+JURIS = [CENTRAL, DELHI, HARYANA, UP, PUNJAB, UTTARAKHAND]
+STATES = [DELHI, HARYANA, UP, PUNJAB, UTTARAKHAND]
