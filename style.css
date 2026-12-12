@@ -1620,3 +1620,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   .learn-more { display: inline-block; padding: 8px 0; }
   .pillar ul { gap: 2px; }
 }
+
+/* footer layout + keep the floating WhatsApp button off the footer badges */
+.footer-grid { grid-template-columns: 1.3fr 1.2fr 1fr 1fr; }
+@media (min-width: 761px) { .footer-bottom { padding-right: 170px; } }
+@media (max-width: 980px) { .footer-grid { grid-template-columns: 1fr 1fr; } }

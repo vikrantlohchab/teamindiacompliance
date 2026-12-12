@@ -3,7 +3,7 @@
   var root = document.getElementById("mw"); if (!root) return;
   var D, inr = function (n) { return "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 }); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  function shortName(n) { return n.split(" (")[0].replace(/^Construction or maintenance.*$/, "Construction and building operations"); }
+  function shortName(n) { return n.split(" (")[0].replace(/^Construction or maintenance.*$/, "Construction & buildings"); }
   function opts(list, sel) { return list.map(function (x, i) { return '<option value="' + i + '"' + (i === sel ? " selected" : "") + ">" + esc(x) + "</option>"; }).join(""); }
   function push(ev, d) { try { window.dataLayer = window.dataLayer || []; var o = { event: ev }; for (var k in d) o[k] = d[k]; window.dataLayer.push(o); if (window.gtag) window.gtag("event", ev, d || {}); } catch (e) {} }
 

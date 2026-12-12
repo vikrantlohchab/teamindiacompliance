@@ -29,6 +29,7 @@ def write(p, s):
     os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 def esc(s): return html.escape(s, quote=True)
+def lc(s): return re.sub(r'\b(Epf|Esic|Hr|Clra|Pf|Tds)\b', lambda m: m.group(1).upper(), s.lower().title().replace("'S", "'s")) if False else re.sub(r'\b(epf|esic|hr|clra|pf|tds)\b', lambda m: m.group(1).upper(), s.lower())
 def li(items): return "".join(f"<li>{i}</li>" for i in items)
 def svc_link(s): return f'<a href="/services/{s}/">{SVC_NAMES[s]}</a>'
 WA_BTN = lambda src, cls="btn btn-secondary", style="", label="💬 Free health check on WhatsApp", msg="": (
@@ -48,6 +49,9 @@ if 'href="/locations/"' not in FOOTER:
     assert k in FOOTER; FOOTER = FOOTER.replace(k, k + '<li><a href="/locations/">All locations →</a></li>', 1)
 
 FOOTER = FOOTER.replace('<li><a>Privacy Policy</a></li>', '<li><a href="/privacy-policy/">Privacy Policy</a></li>')
+FOOTER = FOOTER.replace('<li><a>Terms of Service</a></li>', '<li><a href="/terms/">Terms of Use</a></li>').replace('<li><a>Cookies Policy</a></li>', '<li><a href="/cookie-policy/">Cookie Policy</a></li>')
+FOOTER = FOOTER.replace('<li><a>Disclaimer</a></li>', '<li><a href="/disclaimer/">Disclaimer</a></li>').replace('<li><a>Refund Policy</a></li>', '')
+FOOTER = re.sub(r'<h4([^>]*)>(.*?)</h4>', r'<p class="footer-title"\1>\2</p>', FOOTER)
 if 'href="/minimum-wages/"' not in FOOTER:
     FOOTER = FOOTER.replace('<li><a href="/resources/">Guides</a></li>', '<li><a href="/minimum-wages/">Minimum Wages</a></li><li><a href="/resources/">Guides</a></li>', 1)
 
@@ -155,7 +159,7 @@ for a in AUDITS:
         tci = f"""<h2 id="tci">TeamIndia Compliance Index (TCI)</h2>
         <p>The TeamIndia Compliance Index (TCI) rates your compliance position out of 100 across ten areas, so you can see where you stand today and measure progress after each audit. Take the free self-assessment for a preliminary score and a printable report.</p>
         <p><a href="/compliance-score/" class="btn btn-primary">Check Your Compliance Score →</a> {WA_BTN("sample-report", msg="Hi TeamIndia Compliance, I would like to see a sample HR compliance audit report and know more about the TeamIndia Compliance Index (TCI).", label="💬 Request a sample audit report")}</p>"""
-    main = f"""<h2>Why a {a['name'].lower()}?</h2>
+    main = f"""<h2>Why {'an' if a['name'].startswith('HR') else 'a'} {lc(a['name'])}?</h2>
         {''.join(f'<p>{esc(p)}</p>' for p in a['who'])}
         <h2>What we review</h2>
         <ul>{li(esc(x) for x in a['scope'])}</ul>
@@ -165,7 +169,7 @@ for a in AUDITS:
         <h2>How it works</h2>
         <ol>{li(esc(x) for x in a['steps'])}</ol>
         <h2>Where we serve</h2>
-        <p>Headquartered in Gurugram, we run {esc(a['name'].lower())}s in <a href="/locations/gurugram/">Gurugram</a>, <a href="/locations/delhi/">Delhi</a>, <a href="/locations/noida/">Noida</a>, <a href="/locations/haryana/">Haryana</a> and across <a href="/locations/delhi-ncr/">Delhi NCR</a>, and pan-India.</p>
+        <p>Headquartered in Gurugram, we run {esc(lc(a['name']))}s in <a href="/locations/gurugram/">Gurugram</a>, <a href="/locations/delhi/">Delhi</a>, <a href="/locations/noida/">Noida</a>, <a href="/locations/haryana/">Haryana</a> and across <a href="/locations/delhi-ncr/">Delhi NCR</a>, and pan-India.</p>
         <p>Related reading: <a href="{BLOG_EPF}">EPF wage ceiling raised to ₹25,000</a> and <a href="/blog/hidden-risk-in-your-salary-structure/">the hidden risk in your salary structure</a>.</p>
         <h2>Frequently asked questions</h2>
         <div class="faq-list">{faq_html(a['faqs'])}</div>"""
@@ -270,6 +274,36 @@ pmain = """<p><em>Last updated: 6 November 2026</em></p>
 write("privacy-policy/index.html", page("Privacy Policy | TeamIndia Compliance", "How TeamIndia Compliance collects, uses and protects your personal data, including when you request your compliance report on WhatsApp.", ppath,
       [("Home", "/"), ("Privacy Policy", ppath)], "Privacy Policy", "How we collect, use and protect your personal data.", pmain, side([svc_link(r) for r in ("hr-compliance-audit", "payroll-audit")], "Our services"), []))
 URLS.append((ppath, "0.3"))
+
+# ---------- legal pages ----------
+def legal(slug, title, h1, lead, body):
+    p = f"/{slug}/"
+    write(f"{slug}/index.html", page(f"{title} | TeamIndia Compliance", lead, p, [("Home", "/"), (h1, p)], h1, lead, body,
+          side([svc_link(r) for r in ("hr-compliance-audit", "payroll-audit")], "Our services"), []))
+    URLS.append((p, "0.2"))
+legal("terms", "Terms of Use", "Terms of Use", "The terms for using the TeamIndia Compliance website and its tools.", """<p><em>Last updated: 12 December 2026</em></p>
+        <h2>Using this website</h2><p>By using teamindiacompliance.com you agree to these terms. If you do not agree, please do not use the site.</p>
+        <h2>General information only</h2><p>Everything on this site, including articles, guides, minimum wage rates, calculators and the compliance self-assessment, is general information. It is not legal, tax or professional advice, and it does not create a client relationship. A client relationship begins only when we agree a written engagement with you.</p>
+        <h2>Accuracy and tools</h2><p>We take care to base content on government notifications and to show a source and a last-verified date. Laws and rates change, so confirm any figure against the current official notification before relying on it. Our tools give indicative results based on the information you enter.</p>
+        <h2>Intellectual property</h2><p>The content, design and tools on this site belong to TeamIndia Compliance unless stated otherwise. You may read and share links to pages, but please do not copy or republish substantial parts without our written permission. Government notifications we link to remain the work of the issuing authority.</p>
+        <h2>Third-party links and services</h2><p>We link to government and other third-party sites that we do not control, and we are not responsible for their content. Some features use third-party services such as WhatsApp, Google Analytics and Cloudflare.</p>
+        <h2>Limitation of liability</h2><p>To the extent permitted by law, TeamIndia Compliance is not liable for loss arising from your use of, or reliance on, the information and tools on this site.</p>
+        <h2>Governing law</h2><p>These terms are governed by the laws of India, and the courts at Gurugram, Haryana have jurisdiction.</p>
+        <h2>Contact</h2><p>Questions about these terms: <a href="mailto:support@teamindiacompliance.com">support@teamindiacompliance.com</a>.</p>""")
+legal("cookie-policy", "Cookie Policy", "Cookie Policy", "What cookies this website uses and how you can control them.", """<p><em>Last updated: 12 December 2026</em></p>
+        <h2>What cookies are</h2><p>Cookies are small files that a website stores in your browser. They help a site work and help its owner understand how it is used.</p>
+        <h2>Cookies we use</h2>
+        <ul><li><strong>Analytics:</strong> we use Google Analytics, loaded directly and through Google Tag Manager, to see which pages are visited and which buttons are clicked. It sets cookies such as <code>_ga</code> and uses approximate location. It does not tell us who you are.</li>
+        <li><strong>Security:</strong> if you use a form that is protected by Cloudflare Turnstile, Cloudflare may set a cookie to check that you are a person.</li></ul>
+        <h2>What we do not use</h2><p>We do not currently use advertising or remarketing cookies.</p>
+        <h2>Your choices</h2><p>You can block or delete cookies in your browser settings. You can also install Google's opt-out browser add-on for Google Analytics. Blocking cookies will not stop the site from working.</p>
+        <h2>More information</h2><p>See our <a href="/privacy-policy/">Privacy Policy</a>, or contact <a href="mailto:support@teamindiacompliance.com">support@teamindiacompliance.com</a>.</p>""")
+legal("disclaimer", "Disclaimer", "Disclaimer", "Important information about the content and tools on this website.", """<p><em>Last updated: 12 December 2026</em></p>
+        <h2>Not legal advice</h2><p>The content on this website is for general information. It is not legal advice and should not be relied on as a substitute for advice from a qualified professional about your situation.</p>
+        <h2>Rates, dates and rules change</h2><p>Minimum wage rates, wage ceilings, due dates and other rules are revised by governments from time to time. We show the source and a last-verified date for figures, but you must confirm the current position with the official notification before acting on it. Where we could not confirm a figure from the official document, we say so on the page.</p>
+        <h2>Tools give indicative results</h2><p>The minimum wage checker and the compliance self-assessment give indicative results based on the information you provide. They are not an audit or a verified compliance opinion.</p>
+        <h2>No guarantee</h2><p>We aim to keep the site accurate and current but give no guarantee that it is complete or error-free. Third-party links are provided for convenience.</p>
+        <p>If you spot an error, please tell us at <a href="mailto:support@teamindiacompliance.com">support@teamindiacompliance.com</a>.</p>""")
 
 # ---------- location pages ----------
 ALL_LOC_LINKS = [("Delhi", "delhi"), ("Gurugram", "gurugram"), ("Noida", "noida"), ("Haryana", "haryana"), ("Delhi NCR", "delhi-ncr")] + [(l["name"], l["slug"]) for l in LOCS]
