@@ -786,46 +786,43 @@ nav.top {
 }
 
 /* === TESTIMONIALS === */
-.testimonials {
-  background: var(--bg-light);
+.testimonials { background: var(--bg-cream); }
+.ts-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
+.ts-head h2 { max-width: 640px; margin-top: 12px; }
+.ts-stats { display: flex; gap: 36px; flex-shrink: 0; }
+.ts-stats b { display: block; font-size: 32px; color: var(--navy); font-weight: 700; }
+.ts-stats span { font-size: 13px; color: var(--muted); }
+.ts-wrap { display: grid; grid-template-columns: 0.8fr 2fr; gap: 40px; align-items: start; }
+.ts-tabs { display: flex; flex-direction: column; gap: 8px; }
+.ts-tab { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; border: 0; border-radius: 14px; background: transparent; text-align: left; cursor: pointer; font: inherit; }
+.ts-tab .avatar { width: 44px; height: 44px; font-size: 14px; }
+.ts-tab .name, .ts-tab .role { display: block; }
+.ts-tab .name { font-weight: 700; color: var(--navy); font-size: 15px; }
+.ts-tab .role { font-size: 13px; color: var(--muted); }
+.ts-tab.active { background: #fff; box-shadow: var(--shadow-md); }
+.ts-bar { position: absolute; left: 16px; right: 16px; bottom: 8px; height: 2px; background: var(--border); border-radius: 2px; display: none; overflow: hidden; }
+.ts-tab.active .ts-bar { display: block; }
+.ts-bar::after { content: ""; display: block; height: 100%; width: 0; background: var(--saffron); animation: ts-fill 7s linear forwards; }
+.ts-wrap.paused .ts-bar::after { animation-play-state: paused; }
+@keyframes ts-fill { to { width: 100%; } }
+.ts-panels { background: #fff; border-radius: 24px; padding: 48px 56px; box-shadow: var(--shadow-lg); min-height: 380px; }
+.ts-panel { display: none; }
+.ts-panel.active { display: block; animation: ts-in .4s ease; }
+@keyframes ts-in { from { opacity: 0; transform: translateY(8px); } }
+.ts-q { width: 44px; color: var(--saffron); opacity: .5; margin-bottom: 20px; }
+.ts-panel p { font-size: 20px; line-height: 1.55; color: var(--navy); font-weight: 500; margin-bottom: 16px; }
+.ts-panel .test-author { margin-top: 28px; }
+@media (max-width: 860px) {
+  .ts-head { flex-direction: column; align-items: flex-start; }
+  .ts-wrap { grid-template-columns: 1fr; gap: 20px; }
+  .ts-tabs { flex-direction: row; overflow-x: auto; }
+  .ts-tab { flex: 0 0 auto; }
+  .ts-tab .role { display: none; }
+  .ts-panels { padding: 28px 24px; min-height: 0; }
+  .ts-panel p { font-size: 17px; }
 }
 
-.test-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.test-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 36px 32px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.stars {
-  color: var(--saffron);
-  font-size: 18px;
-  letter-spacing: 2px;
-}
-
-.test-quote {
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--text);
-  font-weight: 500;
-  font-style: italic;
-}
-
-.test-author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.test-author { display: flex; align-items: center; gap: 12px; }
 
 .avatar {
   width: 48px;
@@ -1610,3 +1607,16 @@ a.service-card { display: block; color: inherit; }
 .mw-tbl td small { display: block; font-size: 12px; color: var(--muted); }
 .mw-tbl td b { font-size: 15px; color: var(--navy); }
 @media (max-width: 700px) { .mw-grid { grid-template-columns: 1fr; } .mw-tool { padding: 20px 16px; } }
+
+/* === UI POLISH === */
+.footer-col .footer-title { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 16px; line-height: 1.15; }
+.mw-grid { align-items: start; } .mw-grid label { align-content: start; }
+.hero.sub { padding: 36px 0 28px; } .hero.sub + .section { padding-top: 36px; }
+[id] { scroll-margin-top: 96px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid rgba(232, 119, 34, .5); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+@media (max-width: 760px) {
+  .pillar li a, .footer-col a, .dd a { display: inline-block; padding: 8px 0; }
+  .learn-more { display: inline-block; padding: 8px 0; }
+  .pillar ul { gap: 2px; }
+}
