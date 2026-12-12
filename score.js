@@ -209,7 +209,7 @@
     try {
       var f = new FormData();
       f.append("access_key", LEAD_FORM.key); f.append("from_name", "TeamIndia Compliance TCI"); f.append("subject", "TCI self-assessment lead: " + info.company + " (" + last.score + "/100)");
-      f.append("name", info.name); f.append("company", info.company); f.append("phone", info.phone ? "+" + info.phone : ""); f.append("city", info.city);
+      f.append("name", info.name); f.append("company", info.company); f.append("phone", "+" + info.phone); f.append("email", info.email || ""); f.append("city", info.city);
       f.append("industry", info.industry || ""); f.append("employees", info.size || ""); f.append("score", last.score + "/100"); f.append("band", last.band.name);
       f.append("whatsapp_report_delivered", DELIVERY ? (delivered ? "yes" : "no") : "n/a"); f.append("consent", DELIVERY ? "Agreed to receive the report on WhatsApp and be contacted" : "Informed on form that details are shared with the team");
       fetch(LEAD_FORM.url, { method: "POST", body: f, headers: { Accept: "application/json" } });
@@ -222,8 +222,7 @@
   }
   function setupDelivery() {
     if (!DELIVERY) return;
-    el("#sa-phone-wrap").hidden = false; el("#sa-consent-wrap").hidden = false;
-    el("#sa-phone").required = true; el("#sa-consent").required = true;
+    el("#sa-consent-wrap").hidden = false; el("#sa-consent").required = true;
     el("#sa-submit").textContent = "Generate & send my report →";
     if (CFG.turnstileSiteKey) {
       loadScript("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit").then(function () {
@@ -244,11 +243,10 @@
   el("#sa-form form").addEventListener("submit", function (e) {
     e.preventDefault();
     info = { name: el("#sa-name").value.trim(), company: el("#sa-company").value.trim(), city: el("#sa-city").value.trim(), industry: el("#sa-industry").value, size: el("#sa-size").value };
-    if (DELIVERY) {
-      var ph = normPhone(el("#sa-phone").value), perr = el("#sa-phone-err");
-      if (!ph) { perr.hidden = false; el("#sa-phone").focus(); return; }
-      perr.hidden = true; info.phone = ph; info.consent = el("#sa-consent").checked;
-    }
+    var ph = normPhone(el("#sa-phone").value), perr = el("#sa-phone-err");
+    if (!ph) { perr.hidden = false; el("#sa-phone").focus(); return; }
+    perr.hidden = true; info.phone = ph; info.email = el("#sa-email").value.trim();
+    if (DELIVERY) info.consent = el("#sa-consent").checked;
     var missing = -1;
     for (var m = 0; m < Q.length; m++) if (ans[m] === undefined) { missing = m; break; }
     if (missing >= 0) { idx = missing; renderQ(); show("sa-q"); return; }
