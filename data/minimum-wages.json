@@ -540,10 +540,15 @@
   "haryana",
   "uttar-pradesh",
   "punjab",
-  "uttarakhand"
+  "uttarakhand",
+  "gujarat",
+  "madhya-pradesh",
+  "odisha",
+  "jharkhand"
  ],
  "states": {
   "delhi": {
+   "verified": "2026-11-11",
    "name": "Delhi",
    "effective": "1 April 2025",
    "status": "official",
@@ -693,6 +698,7 @@
    ]
   },
   "haryana": {
+   "verified": "2026-11-11",
    "name": "Haryana",
    "effective": "1 April 2026",
    "status": "reported",
@@ -752,6 +758,7 @@
    "earlier": []
   },
   "uttar-pradesh": {
+   "verified": "2026-11-11",
    "name": "Uttar Pradesh",
    "effective": "1 April 2026",
    "status": "official",
@@ -869,6 +876,7 @@
    "earlier": []
   },
   "punjab": {
+   "verified": "2026-11-11",
    "name": "Punjab",
    "effective": "1 May 2026",
    "status": "official",
@@ -979,6 +987,7 @@
    "earlier": []
   },
   "uttarakhand": {
+   "verified": "2026-11-11",
    "name": "Uttarakhand",
    "effective": "1 April 2026",
    "status": "official",
@@ -1027,6 +1036,462 @@
      "scope": "Engineering units and industries with 50 or more workers",
      "monthly": 16900,
      "hourly": 81.25
+    }
+   ],
+   "earlier": []
+  },
+  "gujarat": {
+   "verified": "2026-12-16",
+   "name": "Gujarat",
+   "effective": "1 October 2026",
+   "status": "official",
+   "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/1791211487881-Special_Allowance__dt_01-10-2026_to_31-03-27.pdf",
+   "notification": "Basic rates: Notification No. KHR/2023/28/LVD/10/2022/18/M2 dated 27 March 2023. Special allowance of ₹72.50 per day for 1 October 2026 to 31 March 2027: Labour Commissioner's order dated 5 October 2026",
+   "note": "Zone I is the area within Municipal Corporations, Municipalities, Urban Development Authorities and Nagar Palikas; Zone II is the rest of the state. The order fixes daily rates; monthly figures here are the daily total multiplied by 26. Brick manufacturing, zari, readymade garments, salt pans, tobacco and bidi, and agriculture have separate basic rates and a different special allowance, and are not shown here.",
+   "authority": "Office of the Labour Commissioner, Government of Gujarat",
+   "employment": "46 scheduled employments",
+   "cols": [
+    {
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
+    },
+    {
+     "key": "zone",
+     "label": "Zone",
+     "type": "text"
+    },
+    {
+     "key": "basic",
+     "label": "Basic (₹/day)",
+     "type": "inr"
+    },
+    {
+     "key": "vda",
+     "label": "Special allowance (₹/day)",
+     "type": "inr"
+    },
+    {
+     "key": "daily",
+     "label": "Total (₹/day)",
+     "type": "inr"
+    },
+    {
+     "key": "monthly",
+     "label": "Per month, 26 days (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
+    }
+   ],
+   "rows": [
+    {
+     "cat": "Unskilled",
+     "zone": "Zone I",
+     "basic": 452,
+     "vda": 72.5,
+     "daily": 524.5,
+     "monthly": 13637.0,
+     "hourly": 65.56
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Zone I",
+     "basic": 462,
+     "vda": 72.5,
+     "daily": 534.5,
+     "monthly": 13897.0,
+     "hourly": 66.81
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Zone I",
+     "basic": 474,
+     "vda": 72.5,
+     "daily": 546.5,
+     "monthly": 14209.0,
+     "hourly": 68.31
+    },
+    {
+     "cat": "Unskilled",
+     "zone": "Zone II",
+     "basic": 441,
+     "vda": 72.5,
+     "daily": 513.5,
+     "monthly": 13351.0,
+     "hourly": 64.19
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Zone II",
+     "basic": 452,
+     "vda": 72.5,
+     "daily": 524.5,
+     "monthly": 13637.0,
+     "hourly": 65.56
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Zone II",
+     "basic": 462,
+     "vda": 72.5,
+     "daily": 534.5,
+     "monthly": 13897.0,
+     "hourly": 66.81
+    }
+   ],
+   "earlier": []
+  },
+  "madhya-pradesh": {
+   "verified": "2026-12-16",
+   "name": "Madhya Pradesh",
+   "effective": "1 October 2026",
+   "status": "official",
+   "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Madhya-Pradesh-Minimum-Wages-VDA-Revised-Rates-Effective-01.10.2026-to-31.03.2027.pdf",
+   "notification": "Notifications No. 22283 and 22284 dated 30 September 2026: minimum wages and variable dearness allowance for 1 October 2026 to 31 March 2027",
+   "note": "Daily rates are the rounded figures printed in the notification. The first group is the 67 notified employments under the 4 March 2024 revision; textile and made-ups, woven, knitted and technical textile apparel, and footwear manufacture have their own rates. Agriculture, bidi and agarbatti employments are notified separately and are not shown here.",
+   "authority": "Office of the Labour Commissioner, Madhya Pradesh, Indore",
+   "employment": "Scheduled employments",
+   "cols": [
+    {
+     "key": "group",
+     "label": "Employments",
+     "type": "text"
+    },
+    {
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
+    },
+    {
+     "key": "basic",
+     "label": "Basic wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "vda",
+     "label": "VDA (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "monthly",
+     "label": "Minimum wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "daily",
+     "label": "Per day (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
+    }
+   ],
+   "rows": [
+    {
+     "group": "67 scheduled employments",
+     "cat": "Unskilled",
+     "basic": 9575,
+     "vda": 3000,
+     "monthly": 12575,
+     "daily": 484,
+     "hourly": 60.46
+    },
+    {
+     "group": "67 scheduled employments",
+     "cat": "Semi-skilled",
+     "basic": 10571,
+     "vda": 3000,
+     "monthly": 13571,
+     "daily": 522,
+     "hourly": 65.25
+    },
+    {
+     "group": "67 scheduled employments",
+     "cat": "Skilled",
+     "basic": 12294,
+     "vda": 3000,
+     "monthly": 15294,
+     "daily": 588,
+     "hourly": 73.53
+    },
+    {
+     "group": "67 scheduled employments",
+     "cat": "Highly skilled",
+     "basic": 13919,
+     "vda": 3000,
+     "monthly": 16919,
+     "daily": 651,
+     "hourly": 81.34
+    },
+    {
+     "group": "Textile, made-ups, apparel and footwear",
+     "cat": "Unskilled",
+     "basic": 6500,
+     "vda": 4450,
+     "monthly": 10950,
+     "daily": 421,
+     "hourly": 52.64
+    },
+    {
+     "group": "Textile, made-ups, apparel and footwear",
+     "cat": "Semi-skilled",
+     "basic": 7057,
+     "vda": 4750,
+     "monthly": 11807,
+     "daily": 454,
+     "hourly": 56.76
+    },
+    {
+     "group": "Textile, made-ups, apparel and footwear",
+     "cat": "Skilled",
+     "basic": 8435,
+     "vda": 4750,
+     "monthly": 13185,
+     "daily": 507,
+     "hourly": 63.39
+    },
+    {
+     "group": "Textile, made-ups, apparel and footwear",
+     "cat": "Highly skilled",
+     "basic": 9735,
+     "vda": 4750,
+     "monthly": 14485,
+     "daily": 557,
+     "hourly": 69.64
+    }
+   ],
+   "earlier": []
+  },
+  "odisha": {
+   "verified": "2026-12-16",
+   "name": "Odisha",
+   "effective": "1 October 2026",
+   "status": "official",
+   "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Odisha_SMW_OCT26.pdf",
+   "notification": "Labour Commissioner's notification dated 8 October 2026 adding ₹6 a day variable dearness allowance from 1 October 2026",
+   "note": "The notification fixes daily rates including variable dearness allowance; monthly figures here are the daily rate multiplied by 26.",
+   "authority": "Office of the Labour Commissioner, Odisha, Bhubaneswar",
+   "employment": "All scheduled employments",
+   "cols": [
+    {
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
+    },
+    {
+     "key": "prev",
+     "label": "Before 1 Oct 2026 (₹/day)",
+     "type": "inr"
+    },
+    {
+     "key": "daily",
+     "label": "Per day from 1 Oct 2026 (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "monthly",
+     "label": "Per month, 26 days (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
+    }
+   ],
+   "rows": [
+    {
+     "cat": "Unskilled",
+     "prev": 472,
+     "daily": 478,
+     "monthly": 12428,
+     "hourly": 59.75
+    },
+    {
+     "cat": "Semi-skilled",
+     "prev": 522,
+     "daily": 528,
+     "monthly": 13728,
+     "hourly": 66.0
+    },
+    {
+     "cat": "Skilled",
+     "prev": 572,
+     "daily": 578,
+     "monthly": 15028,
+     "hourly": 72.25
+    },
+    {
+     "cat": "Highly skilled",
+     "prev": 622,
+     "daily": 628,
+     "monthly": 16328,
+     "hourly": 78.5
+    }
+   ],
+   "earlier": []
+  },
+  "jharkhand": {
+   "verified": "2026-12-16",
+   "name": "Jharkhand",
+   "effective": "1 October 2026",
+   "status": "official",
+   "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Jharkhand_Minimum-Wages-Notification-October-2026.pdf",
+   "notification": "Notification No. 2/MW-2071/2010 (Part-3)-1603 dated 15 October 2026 under section 6 of the Code on Wages, 2019: VDA from 1 October 2026",
+   "note": "Category A: Ranchi, Chas, Dhanbad, Deoghar and Hazaribagh municipal corporations, the Jamshedpur notified area, Mango, Jugsalai and Adityapur. Category B: municipal areas of all other districts. Category C: the rest of the state.",
+   "authority": "Department of Labour, Employment, Training and Skill Development, Government of Jharkhand",
+   "employment": "All employments",
+   "cols": [
+    {
+     "key": "cat",
+     "label": "Skill category",
+     "type": "text"
+    },
+    {
+     "key": "zone",
+     "label": "Area category",
+     "type": "text"
+    },
+    {
+     "key": "basic",
+     "label": "Basic wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "vda",
+     "label": "VDA (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "monthly",
+     "label": "Minimum wage (₹/month)",
+     "type": "inr"
+    },
+    {
+     "key": "daily",
+     "label": "Per day (₹)",
+     "type": "inr"
+    },
+    {
+     "key": "hourly",
+     "label": "Hourly (÷ 208)",
+     "type": "inr"
+    }
+   ],
+   "rows": [
+    {
+     "cat": "Unskilled",
+     "zone": "Category A",
+     "basic": 12168,
+     "vda": 1418,
+     "monthly": 13586,
+     "daily": 523,
+     "hourly": 65.32
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Category A",
+     "basic": 12766,
+     "vda": 1487,
+     "monthly": 14253,
+     "daily": 548,
+     "hourly": 68.52
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Category A",
+     "basic": 16822,
+     "vda": 1960,
+     "monthly": 18782,
+     "daily": 722,
+     "hourly": 90.3
+    },
+    {
+     "cat": "Highly skilled",
+     "zone": "Category A",
+     "basic": 19396,
+     "vda": 2260,
+     "monthly": 21656,
+     "daily": 833,
+     "hourly": 104.12
+    },
+    {
+     "cat": "Unskilled",
+     "zone": "Category B",
+     "basic": 11596,
+     "vda": 1351,
+     "monthly": 12947,
+     "daily": 498,
+     "hourly": 62.25
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Category B",
+     "basic": 12168,
+     "vda": 1418,
+     "monthly": 13586,
+     "daily": 523,
+     "hourly": 65.32
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Category B",
+     "basic": 16042,
+     "vda": 1869,
+     "monthly": 17911,
+     "daily": 689,
+     "hourly": 86.11
+    },
+    {
+     "cat": "Highly skilled",
+     "zone": "Category B",
+     "basic": 18512,
+     "vda": 2157,
+     "monthly": 20669,
+     "daily": 795,
+     "hourly": 99.37
+    },
+    {
+     "cat": "Unskilled",
+     "zone": "Category C",
+     "basic": 11050,
+     "vda": 1287,
+     "monthly": 12337,
+     "daily": 475,
+     "hourly": 59.31
+    },
+    {
+     "cat": "Semi-skilled",
+     "zone": "Category C",
+     "basic": 11596,
+     "vda": 1351,
+     "monthly": 12947,
+     "daily": 498,
+     "hourly": 62.25
+    },
+    {
+     "cat": "Skilled",
+     "zone": "Category C",
+     "basic": 15288,
+     "vda": 1781,
+     "monthly": 17069,
+     "daily": 657,
+     "hourly": 82.06
+    },
+    {
+     "cat": "Highly skilled",
+     "zone": "Category C",
+     "basic": 17628,
+     "vda": 2054,
+     "monthly": 19682,
+     "daily": 757,
+     "hourly": 94.62
     }
    ],
    "earlier": []

@@ -98,7 +98,7 @@ def source_box(j):
               "pending": "Rates not yet published here, pending verification from the official notification."}[j["status"]]
     return (f'<div class="mw-src"><strong>Source:</strong> {esc(j["authority"])}<br><strong>Notification:</strong> {esc(j["notification"])}<br>'
             f'<strong>Official document:</strong> <a href="{esc(j["source"])}" target="_blank" rel="noopener">{esc(label)}</a><br>'
-            f'<strong>Last verified:</strong> {VERIFIED}. {status}</div>')
+            f'<strong>Last verified:</strong> {j.get("verified", VERIFIED)}. {status}</div>')
 
 DISCLAIM = ('<p class="mw-note"><em>General information from government notifications, not legal advice. Rates are revised periodically; confirm against the current official notification before applying a figure.</em></p>')
 
@@ -158,11 +158,19 @@ FAQ = {
  "uttarakhand": [("What is the minimum wage in Uttarakhand?", "For engineering units and industries with 50 or more workers, interim minimum wages from 1 April 2026 are ₹13,800 (unskilled), ₹15,000 (semi-skilled) and ₹16,900 (skilled) per month, per the order of 29 April 2026."),
                  ("Does this apply to all industries in Uttarakhand?", "No. This order covers engineering units and industries employing 50 or more workers. Other scheduled employments are covered by separate notifications."),
                  ("Is the Uttarakhand rate final?", "It is an interim-relief rate that applies until further orders, so check the Labour Department site for any later notification.")],
+ "gujarat": [("What is the minimum wage in Gujarat?", "From 1 October 2026 for the 46 scheduled employments: ₹524.50 per day for unskilled, ₹534.50 semi-skilled and ₹546.50 skilled in Zone I, and ₹513.50, ₹524.50 and ₹534.50 in Zone II."),
+             ("How long are these rates valid?", "The special allowance of ₹72.50 per day applies from 1 October 2026 to 31 March 2027 and is revised every six months.")],
+ "madhya-pradesh": [("What is the minimum wage in Madhya Pradesh?", "From 1 October 2026 for the 67 scheduled employments: ₹12,575 per month unskilled, ₹13,571 semi-skilled, ₹15,294 skilled and ₹16,919 highly skilled."),
+                    ("Do textile and apparel units have different rates?", "Yes. Textile, apparel and footwear manufacture have separate rates, starting at ₹10,950 per month for unskilled workers.")],
+ "odisha": [("What is the minimum wage in Odisha?", "From 1 October 2026: ₹478 per day unskilled, ₹528 semi-skilled, ₹578 skilled and ₹628 highly skilled."),
+            ("How much did the rate change?", "Each category went up by ₹6 per day through variable dearness allowance.")],
+ "jharkhand": [("What is the minimum wage in Ranchi and Jamshedpur?", "Category A areas, from 1 October 2026: ₹13,586 per month unskilled, ₹14,253 semi-skilled, ₹18,782 skilled and ₹21,656 highly skilled."),
+               ("How are areas classified in Jharkhand?", "Category A covers the main municipal corporations and Jamshedpur, Category B other municipal areas and Category C the rest of the state.")],
 }
 
 # ---------- data/minimum-wages.json (for the rate checker) ----------
 def state_json(j):
-    return {"name": j["name"], "effective": j["effective"], "status": j["status"], "source": j["source"], "notification": j["notification"], "note": j["note"],
+    return {"verified": j.get("verified", VERIFIED), "name": j["name"], "effective": j["effective"], "status": j["status"], "source": j["source"], "notification": j["notification"], "note": j["note"],
             "authority": j["authority"], "employment": j["employment"], "cols": j["cols"], "rows": j["rows"], "earlier": j.get("earlier", [])}
 data = {"verified": VERIFIED, "daysPerMonth": DAYS,
         "central": {"effective": CENTRAL["effective"], "source": CENTRAL["source"], "notification": CENTRAL["notification"], "groups": CENTRAL["groups"],
@@ -180,6 +188,10 @@ TITLES = {
  "uttar-pradesh": ("Minimum Wages in Uttar Pradesh 2026: Noida, Ghaziabad and Other Districts | TeamIndia Compliance", "Minimum Wages in Uttar Pradesh (from 1 April 2026)", "UP minimum wages by district category (Noida and Ghaziabad, Nagar Nigam districts, other districts) from the notification of 17 April 2026."),
  "punjab": ("Minimum Wages in Punjab from 1 May 2026: Workers and Staff Categories | TeamIndia Compliance", "Minimum Wages in Punjab (from 1 May 2026)", "Punjab minimum wages for unskilled, semi-skilled, skilled and highly skilled workers and staff categories, from the Punjab Government Gazette of 1 May 2026."),
  "uttarakhand": ("Minimum Wages in Uttarakhand 2026: Engineering Units with 50+ Workers | TeamIndia Compliance", "Minimum Wages in Uttarakhand (from 1 April 2026)", "Uttarakhand interim minimum wages for engineering units and industries with 50 or more workers, from the order of 29 April 2026."),
+ "gujarat": ("Minimum Wages in Gujarat from 1 October 2026 (Zone I and II) | TeamIndia Compliance", "Minimum Wages in Gujarat (from 1 October 2026)", "Gujarat minimum wages for unskilled, semi-skilled and skilled workers by zone, with the special allowance from 1 October 2026."),
+ "madhya-pradesh": ("Minimum Wages in Madhya Pradesh from 1 October 2026 | TeamIndia Compliance", "Minimum Wages in Madhya Pradesh (from 1 October 2026)", "Madhya Pradesh minimum wages with variable dearness allowance for 1 October 2026 to 31 March 2027."),
+ "odisha": ("Minimum Wages in Odisha from 1 October 2026 | TeamIndia Compliance", "Minimum Wages in Odisha (from 1 October 2026)", "Odisha daily and monthly minimum wages for all skill categories from 1 October 2026."),
+ "jharkhand": ("Minimum Wages in Jharkhand from 1 October 2026 (Area A, B, C) | TeamIndia Compliance", "Minimum Wages in Jharkhand (from 1 October 2026)", "Jharkhand minimum wages by area category and skill level, with VDA from 1 October 2026."),
 }
 for j in JURIS:
     t, h1, desc = TITLES[j["slug"]]
@@ -201,8 +213,8 @@ hub_main = f"""<div id="mw" class="mw-tool" aria-live="polite">
       <p>Minimum wages are set by the central or state government for each scheduled employment and skill category, and are revised for inflation (the variable dearness allowance) twice a year. Compare the total wage you pay (basic plus dearness allowance) with the notified rate for your state, employment and category.</p>
       <p>The Code on Wages, 2019 also defines "wages" for statutory purposes. See our guide to the <a href="/blog/payroll-ready-for-new-labour-codes-50-percent-wage-rule/">50% wage rule</a> and how it affects payroll, or take a free <a href="/compliance-score/">compliance score check</a>.</p>
       <p class="mw-note">Every figure comes from a government notification linked on its page, with a last-verified date. Where we could not confirm a figure from the official document, we say so.</p>"""
-write("minimum-wages/index.html", page("Minimum Wages by State: Central, Delhi, Haryana, UP, Punjab, Uttarakhand | TeamIndia Compliance",
-      "Minimum wage rates by state and category for the central sphere, Delhi, Haryana, Uttar Pradesh, Punjab and Uttarakhand, from official notifications with sources and verified dates.",
+write("minimum-wages/index.html", page("Minimum Wages by State: Delhi, Haryana, UP, Gujarat, MP and more | TeamIndia Compliance",
+      "Minimum wage rates by state and category for the central sphere, Delhi, Haryana, Uttar Pradesh, Punjab, Uttarakhand, Gujarat, Madhya Pradesh, Odisha and Jharkhand, from official notifications with sources and verified dates.",
       "/minimum-wages/", [("Home", "/"), ("Minimum Wages", "/minimum-wages/")], "Minimum Wages by State",
       "Select a state to see the minimum wages for every category in one table, then check whether your wages meet them.", hub_main,
       "", '\n<script src="/minwage.js" defer></script>', wide=True))

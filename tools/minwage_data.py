@@ -136,5 +136,60 @@ UTTARAKHAND = {
   "note": "This order sets interim-relief minimum wages, adjusted with dearness allowance, only for engineering units and industries employing 50 or more workers in Uttarakhand, effective 1 April 2026 and until further orders. It supersedes earlier notifications for these units. Rates for other scheduled employments are set by separate notifications on the Uttarakhand Labour Department website.",
 }
 
-JURIS = [CENTRAL, DELHI, HARYANA, UP, PUNJAB, UTTARAKHAND]
-STATES = [DELHI, HARYANA, UP, PUNJAB, UTTARAKHAND]
+CHECKED = "2026-12-16"
+
+GUJARAT = {
+  "name": "Gujarat", "slug": "gujarat", "effective": "1 October 2026", "verified": CHECKED, "employment": "46 scheduled employments",
+  "authority": "Office of the Labour Commissioner, Government of Gujarat",
+  "notification": "Basic rates: Notification No. KHR/2023/28/LVD/10/2022/18/M2 dated 27 March 2023. Special allowance of ₹72.50 per day for 1 October 2026 to 31 March 2027: Labour Commissioner's order dated 5 October 2026",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/1791211487881-Special_Allowance__dt_01-10-2026_to_31-03-27.pdf",
+  "sourceLabel": "Copy of the Labour Commissioner's special allowance order of 5 October 2026 (hosted by SGCMS); basic rates from col.gujarat.gov.in", "status": "official",
+  "cols": [col("cat", "Skill category", "text"), col("zone", "Zone", "text"), col("basic", "Basic (₹/day)"), col("vda", "Special allowance (₹/day)"), col("daily", "Total (₹/day)"), col("monthly", "Per month, 26 days (₹)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": [dict(cat=c, zone=z, basic=b, vda=72.5, daily=b + 72.5, monthly=(b + 72.5) * 26, hourly=hr((b + 72.5) * 26)) for z, rs in [
+      ("Zone I", [("Unskilled", 452), ("Semi-skilled", 462), ("Skilled", 474)]),
+      ("Zone II", [("Unskilled", 441), ("Semi-skilled", 452), ("Skilled", 462)])] for c, b in rs],
+  "note": "Zone I is the area within Municipal Corporations, Municipalities, Urban Development Authorities and Nagar Palikas; Zone II is the rest of the state. The order fixes daily rates; monthly figures here are the daily total multiplied by 26. Brick manufacturing, zari, readymade garments, salt pans, tobacco and bidi, and agriculture have separate basic rates and a different special allowance, and are not shown here.",
+}
+
+def mp_rows(group, data):
+    return [dict(group=group, cat=c, basic=b, vda=v, monthly=b + v, daily=d, hourly=hr(b + v)) for c, b, v, d in data]
+
+MP = {
+  "name": "Madhya Pradesh", "slug": "madhya-pradesh", "effective": "1 October 2026", "verified": CHECKED, "employment": "Scheduled employments",
+  "authority": "Office of the Labour Commissioner, Madhya Pradesh, Indore",
+  "notification": "Notifications No. 22283 and 22284 dated 30 September 2026: minimum wages and variable dearness allowance for 1 October 2026 to 31 March 2027",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Madhya-Pradesh-Minimum-Wages-VDA-Revised-Rates-Effective-01.10.2026-to-31.03.2027.pdf",
+  "sourceLabel": "Copy of the Labour Commissioner's notifications of 30 September 2026 (hosted by SGCMS)", "status": "official",
+  "cols": [col("group", "Employments", "text"), col("cat", "Skill category", "text"), col("basic", "Basic wage (₹/month)"), col("vda", "VDA (₹/month)"), col("monthly", "Minimum wage (₹/month)"), col("daily", "Per day (₹)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": mp_rows("67 scheduled employments", [("Unskilled", 9575, 3000, 484), ("Semi-skilled", 10571, 3000, 522), ("Skilled", 12294, 3000, 588), ("Highly skilled", 13919, 3000, 651)])
+          + mp_rows("Textile, made-ups, apparel and footwear", [("Unskilled", 6500, 4450, 421), ("Semi-skilled", 7057, 4750, 454), ("Skilled", 8435, 4750, 507), ("Highly skilled", 9735, 4750, 557)]),
+  "note": "Daily rates are the rounded figures printed in the notification. The first group is the 67 notified employments under the 4 March 2024 revision; textile and made-ups, woven, knitted and technical textile apparel, and footwear manufacture have their own rates. Agriculture, bidi and agarbatti employments are notified separately and are not shown here.",
+}
+
+ODISHA = {
+  "name": "Odisha", "slug": "odisha", "effective": "1 October 2026", "verified": CHECKED, "employment": "All scheduled employments",
+  "authority": "Office of the Labour Commissioner, Odisha, Bhubaneswar",
+  "notification": "Labour Commissioner's notification dated 8 October 2026 adding ₹6 a day variable dearness allowance from 1 October 2026",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Odisha_SMW_OCT26.pdf",
+  "sourceLabel": "Copy of the Labour Commissioner's notification of 8 October 2026 (hosted by SGCMS)", "status": "official",
+  "cols": [col("cat", "Skill category", "text"), col("prev", "Before 1 Oct 2026 (₹/day)"), col("daily", "Per day from 1 Oct 2026 (₹)"), col("monthly", "Per month, 26 days (₹)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": [dict(cat=c, prev=p, daily=d, monthly=d * 26, hourly=hr(d * 26)) for c, p, d in [("Unskilled", 472, 478), ("Semi-skilled", 522, 528), ("Skilled", 572, 578), ("Highly skilled", 622, 628)]],
+  "note": "The notification fixes daily rates including variable dearness allowance; monthly figures here are the daily rate multiplied by 26.",
+}
+
+JHARKHAND = {
+  "name": "Jharkhand", "slug": "jharkhand", "effective": "1 October 2026", "verified": CHECKED, "employment": "All employments",
+  "authority": "Department of Labour, Employment, Training and Skill Development, Government of Jharkhand",
+  "notification": "Notification No. 2/MW-2071/2010 (Part-3)-1603 dated 15 October 2026 under section 6 of the Code on Wages, 2019: VDA from 1 October 2026",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Jharkhand_Minimum-Wages-Notification-October-2026.pdf",
+  "sourceLabel": "Copy of the Jharkhand notification of 15 October 2026 (hosted by SGCMS)", "status": "official",
+  "cols": [col("cat", "Skill category", "text"), col("zone", "Area category", "text"), col("basic", "Basic wage (₹/month)"), col("vda", "VDA (₹/month)"), col("monthly", "Minimum wage (₹/month)"), col("daily", "Per day (₹)"), col("hourly", "Hourly (÷ 208)")],
+  "rows": [dict(cat=c, zone=z, basic=b, vda=v, monthly=b + v, daily=d, hourly=hr(b + v)) for z, rs in [
+      ("Category A", [("Unskilled", 12168, 1418, 523), ("Semi-skilled", 12766, 1487, 548), ("Skilled", 16822, 1960, 722), ("Highly skilled", 19396, 2260, 833)]),
+      ("Category B", [("Unskilled", 11596, 1351, 498), ("Semi-skilled", 12168, 1418, 523), ("Skilled", 16042, 1869, 689), ("Highly skilled", 18512, 2157, 795)]),
+      ("Category C", [("Unskilled", 11050, 1287, 475), ("Semi-skilled", 11596, 1351, 498), ("Skilled", 15288, 1781, 657), ("Highly skilled", 17628, 2054, 757)])] for c, b, v, d in rs],
+  "note": "Category A: Ranchi, Chas, Dhanbad, Deoghar and Hazaribagh municipal corporations, the Jamshedpur notified area, Mango, Jugsalai and Adityapur. Category B: municipal areas of all other districts. Category C: the rest of the state.",
+}
+
+JURIS = [CENTRAL, DELHI, HARYANA, UP, PUNJAB, UTTARAKHAND, GUJARAT, MP, ODISHA, JHARKHAND]
+STATES = JURIS[1:]

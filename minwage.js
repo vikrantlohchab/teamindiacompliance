@@ -83,7 +83,7 @@
     $("mw-title").textContent = "Latest minimum wages for " + (j === "central" ? "the central sphere" : jn) + (model.title ? ": " + model.title : "");
     $("mw-eff").innerHTML = model.eff ? "Effective from date: <strong>" + esc(short1(model.eff)) + "</strong>" : "";
     var i = model.info, warn = j !== "central" && D.states[j].status === "reported" && $("mw-per").value === "cur" ? '<span class="mw-chip warn">Reported figures: gazette copy not yet attached</span>' : "";
-    $("mw-meta").innerHTML = i ? '<div class="mw-metabar"><span class="mw-chip">Verified ' + esc(D.verified) + "</span>" + warn + '<a href="' + esc(i.source) + '" target="_blank" rel="noopener">Official notification ↗</a><a href="/minimum-wages/' + j + '/">Full page</a></div><p class="mw-sub">' + esc(i.notification) + "</p>" : "";
+    $("mw-meta").innerHTML = i ? '<div class="mw-metabar"><span class="mw-chip">Verified ' + esc(i.verified || D.verified) + "</span>" + warn + '<a href="' + esc(i.source) + '" target="_blank" rel="noopener">Official notification ↗</a><a href="/minimum-wages/' + j + '/">Full page</a></div><p class="mw-sub">' + esc(i.notification) + "</p>" : "";
     render(); drawCheck();
   }
 
